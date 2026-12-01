@@ -51,8 +51,8 @@ item_groups: dict[str, list[str]] = {
         "Gugumber x10",
         "Wallnut x10",
         "Laughing Gus x10",
-        "Chili x5",
-        "Mint x5",
+        "Scorchili x5",
+        "Muse Mint x5",
         "Lavander x5",
     ],
     "Element": [
@@ -185,8 +185,8 @@ item_groups: dict[str, list[str]] = {
         "Laughing Gus x10",
     ],
     "Spice": [
-        "Chili x5",
-        "Mint x5",
+        "Scorchili x5",
+        "Muse Mint x5",
         "Lavander x5",
     ],
     "Relic": [
