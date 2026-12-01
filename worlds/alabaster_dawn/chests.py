@@ -34,7 +34,7 @@ chests: dict[str, ChestData] = {
     "Plains.HiddenSteep.SouthEast": ChestData(
         game_name="hub.south-03-2",
         area="Aurum Plains",
-        rule=HasAll("Aether", "Chakram", "Filia"),
+        rule=HasAll("Aether", "Physis", "Chakram", "Filia"),  # TODO Combat requirements
         loc_id=333,
     ),
     "Plains.HiddenSteep.Hidden": ChestData(
@@ -94,7 +94,8 @@ chests: dict[str, ChestData] = {
     "Plains.SouthBend.West": ChestData(
         game_name="hub.center-06-1",
         area="Aurum Plains",
-        rule=HasAll("Kama", "Filia", "Aether", "Chakram"),  # Need to solve the big puzzle before
+        # TODO Combat requirements
+        rule=HasAll("Kama", "Filia", "Aether", "Physis", "Chakram"),  # Need to solve the big puzzle before
         loc_id=343,
     ),
     "Plains.SouthBend.East": ChestData(
@@ -113,7 +114,7 @@ chests: dict[str, ChestData] = {
         area="Sundalan",
         loc_id=346,
     ),
-    "Plains.SolGate": ChestData(
+    "Plains.SolGate": ChestData(  # TODO Rename ?
         game_name="hub.bridge-01-1",
         area="Aurum Plains",
         loc_id=347,
@@ -298,12 +299,14 @@ chests: dict[str, ChestData] = {
         rule=HasAll("Blunt", "Range"),  # TODO Change when events for quests
         loc_id=228,
     ),
+    # TODO Make an area for the quest part once quest events are there
     "Valley.Lake.West": ChestData(
         game_name="start.west-01-1",
         area="Koro Valley",
         # Requires starting Free the Fish quest
         rule=HasAll("Range", "Aether", "Blunt") & Has("Lyhamn level", count=1),
         loc_id=229,
+        quest=True,
     ),
     "Valley.Lake.North": ChestData(
         game_name="start.west-01-2",
@@ -311,6 +314,7 @@ chests: dict[str, ChestData] = {
         # Requires starting Free the Fish quest
         rule=HasAll("Range", "Aether", "Blunt") & Has("Lyhamn level", count=1),
         loc_id=230,
+        quest=True,
     ),
     "Valley.SilverFileds.North": ChestData(
         game_name="start.peak-01-1",
@@ -451,12 +455,14 @@ chests: dict[str, ChestData] = {
         game_name="start.beach-spring-cave-01-1",
         area="Hotspring Cave",
         loc_id=254,
+        quest=True,
     ),
     "Lyhamn.FoggyLair": ChestData(
         game_name="start.beach-spring-cave-02-1",
         area="Hotspring Cave",
         rule=HasAll("Chakram", "Aether"),
         loc_id=255,
+        quest=True,
     ),
     "Aether.A1": ChestData(
         game_name="start.start-dng.f1-room-01-1",

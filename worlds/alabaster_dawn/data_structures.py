@@ -9,12 +9,15 @@ from BaseClasses import ItemClassification
 from rule_builder.rules import Rule, True_
 
 
+# TODO See dataclass doc to try to use it with unhashable defaults
 class ChestData:
-    def __init__(self, area: str, game_name: str, loc_id: int, rule: Rule = True_()):
+    def __init__(self, area: str, game_name: str, loc_id: int, rule: Rule = True_(), quest: bool = False):
         self.area = area
         self.game_name = game_name
         self.loc_id = loc_id
         self.rule = rule
+        # Flag that sets if the chest is in a side quest area
+        self.quest = quest
 
 
 class StoryLocData:

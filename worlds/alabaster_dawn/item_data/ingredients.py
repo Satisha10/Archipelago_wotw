@@ -157,7 +157,7 @@ ingredients: dict[str, ItemData] = {
     #    item_type="Ingredient",
     #    item_id=2018,
     #),
-    "Chili x5": ItemData(
+    "Scorchili x5": ItemData(
         classification=IC.filler,
         item_quantity=5,
         pool_quantity=0,
@@ -165,7 +165,7 @@ ingredients: dict[str, ItemData] = {
         item_type="Spice",
         item_id=2300,
     ),
-    "Mint x5": ItemData(
+    "Muse Mint x5": ItemData(
         classification=IC.filler,
         item_quantity=5,
         pool_quantity=0,

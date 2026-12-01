@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import Any
 
 from worlds.AutoWorld import World, WebWorld
-from BaseClasses import Item, Location, Region, Tutorial, ItemClassification
+from BaseClasses import Item, Location, Region, Tutorial, ItemClassification, LocationProgressType
 from rule_builder.rules import Rule, True_, CanReachLocation, AtLeast
 
 from .data_structures import GemSlot
@@ -83,6 +83,9 @@ class ADWorld(World):
         for chest, chest_data in chests.items():
             region = self.get_region(chest_data.area)
             chest_loc = ADLocation(self.player, chest, location_name_to_id[chest], region)
+            # Exclude chests that are locked behind side quests without the quest option
+            if chest_data.quest and not self.options.quests:
+                chest_loc.progress_type = LocationProgressType.EXCLUDED
             region.locations.append(chest_loc)
             self.set_rule(chest_loc, chest_data.rule)
 
@@ -167,9 +170,9 @@ class ADWorld(World):
             GemSlot.mr: 2,
             GemSlot.ll: 2,
             GemSlot.lr: 2,
-            GemSlot.core: 3,
-            GemSlot.melee_m: 3,
-            GemSlot.ranged_m: 3,
+            GemSlot.core: 5,
+            GemSlot.melee_m: 5,
+            GemSlot.ranged_m: 5,
         }
 
         # TODO Make progressive gems when the upgrades are there

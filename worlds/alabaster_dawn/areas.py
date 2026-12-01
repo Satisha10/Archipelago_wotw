@@ -66,6 +66,7 @@ areas: dict[str, AreaData] = {
             "Aurum Plains": True_(),
         },
     ),
+    # TODO Use only one area for swamp now that it's more open ?
     # Entrance, before the Moss cow fight
     "Swamp.Entrance": AreaData(
         connections={
@@ -87,12 +88,13 @@ areas: dict[str, AreaData] = {
         connections={
             "Swamp.Entrance": True_(),  # Through Pollo's Abode
             "Swamp.North": Has("Kama"),
+            "Swamp.DeepBog": True_(),  # The puzzle is removed now
         },
     ),
     # After the bridge in Muddy Creek
     "Swamp.North": AreaData(
         connections={
-            "Swamp.PastMired": Has("Kama"),
+            "Swamp.PastMired": True_(),
             "Cryo.Entrance": has_area_unlock("cryo"),
             "Swamp.Entrance": True_(),
         },
