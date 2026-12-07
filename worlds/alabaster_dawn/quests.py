@@ -82,7 +82,7 @@ quests: dict[str, QuestData] = {
         area="Lyhamn",
         game_name="bathHouse1",
         level_progress="Lyhamn",
-        rule=HasAll("Blunt", "Filia", "Chakram", "Aether"),
+        rule=HasAll("Blunt", "Filia", "Chakram", "Aether") & Has("Lyhamn level", count=1),
         loc_id=1510,
     ),
     "The Fervor of Youth": QuestData(
