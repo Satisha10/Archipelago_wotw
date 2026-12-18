@@ -13,12 +13,14 @@ da_filter = [OptionFilter(DivineArtLogic, True)]
 has_blunt = Has("Hammer") | da_filter & (
         HasAll("Ring of Rocks", "Physis")
         | HasAll("Boom Snare", "Aether")
+        | HasAll("Bolt Barrage", "Aether")
+        | HasAll("Dicey Flurry", "Cryo")
 )
 # Blunt range not needed now since bombs don't exist yet
 has_pierce = Has("Crossbow") | da_filter & (
         HasAll("Bramble Quake", "Physis")
         | HasAll("Cragspike Salvo", "Physis")
-        | HasAll("Bolt Barrage", "Aether")
+        | HasAll("Winter Palisade", "Cryo")
 )
 has_pierce_range = Has("Crossbow") | da_filter & (
         HasAll("Cragspike Salvo", "Physis")
@@ -30,6 +32,7 @@ has_slash = HasAny("Sword", "Chakram") | da_filter & (
         | HasAll("Zapflash Slash", "Aether")
         | HasAll("Crack Shock", "Aether")
         | HasAll("Frost Reaver", "Cryo")
+        | HasAll("Crescent Hail", "Cryo")
 )
 has_slash_range = Has("Chakram") | da_filter & (
         HasAll("Leaf Blades", "Physis")

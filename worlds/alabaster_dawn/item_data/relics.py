@@ -36,4 +36,16 @@ relic_items: dict[str, ItemData] = {
         game_name="loadout-ext-2",
         item_id=4004,
     ),
+    "Eggscalibur": ItemData(
+        classification=IC.useful,
+        item_type="Relic",
+        game_name="eggscalibur",
+        item_id=4005,
+    ),
+    "Uplifting Airbag": ItemData(
+        classification=IC.useful,
+        item_type="Relic",
+        game_name="anti-fall-device",
+        item_id=4006,
+    ),
 }

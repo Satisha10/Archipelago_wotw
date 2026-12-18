@@ -58,7 +58,7 @@ arts: dict[str, ItemData] = {
         item_type="Divine Art",
         item_id=1552,
     ),
-    "Bolt Barrage": ItemData(  # Pierce
+    "Bolt Barrage": ItemData(  # Blunt
         classification=IC.useful,
         game_name="aet-rgd-beam1",
         item_type="Divine Art",
@@ -75,5 +75,23 @@ arts: dict[str, ItemData] = {
         game_name="cry-mel-aoe1",
         item_type="Divine Art",
         item_id=1600,
+    ),
+    "Crescent Hail": ItemData(  # Slash
+        classification=IC.useful,
+        game_name="cry-rgd-dps-mass1",
+        item_type="Divine Art",
+        item_id=1601,
+    ),
+    "Winter Palisade": ItemData(  # Pierce
+        classification=IC.useful,
+        game_name="cry-grd-icicles-1",
+        item_type="Divine Art",
+        item_id=1602,
+    ),
+    "Dicey Flurry": ItemData(  # Blunt
+        classification=IC.useful,
+        game_name="cry-rgd-status1",
+        item_type="Divine Art",
+        item_id=1603,
     ),
 }
