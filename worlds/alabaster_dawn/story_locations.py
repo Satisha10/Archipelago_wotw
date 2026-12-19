@@ -75,4 +75,10 @@ story_loc: dict[str, StoryLocData] = {
         rule=has_keys("Cryo Trial Mark", count=4) & HasAll("Cryo", "Slash Combat", "Chakram"),
         loc_id=11,
     ),
+    "Plains.Inn.WeaveNest": StoryLocData(
+        game_name="hubInn.nestCleared",
+        area="Plains.Inn",
+        rule=HasAll("Kama", "Aether"),
+        loc_id=12,
+    ),
 }

@@ -7,8 +7,8 @@ class WeaveGoalAmount(Range):
     """How many Nyx Nests or Spires are required to weave before goaling."""
     display_name = "Weave Goal Amount"
     range_start = 1
-    range_end = 5
-    default = 5
+    range_end = 6
+    default = 6
 
 
 class ProgressiveAreas(Choice):

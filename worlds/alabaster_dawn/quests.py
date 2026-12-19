@@ -2,7 +2,7 @@
 
 from .data_structures import QuestData
 
-from rule_builder.rules import Has, HasAll
+from rule_builder.rules import Has, HasAll, CanReachLocation
 
 quests: dict[str, QuestData] = {
     "Branching Out": QuestData(
@@ -99,5 +99,17 @@ quests: dict[str, QuestData] = {
         level_progress="Lyhamn",
         rule=HasAll("Range", "Aether", "Blunt") & Has("Lyhamn level", count=1),
         loc_id=1512,
+    ),
+    "Ronan's Inn": QuestData(
+        area="Plains.Inn",
+        game_name="hubInn",
+        rule=HasAll("Kama", "Aether"),  # Bossfight, level 21 in vanilla
+        loc_id = 1513,
+    ),
+    "Chosen to Fish": QuestData(
+        area="Lyhamn",
+        game_name="fishing1",
+        rule=CanReachLocation("The Fervor of Youth") & CanReachLocation("Free the Fish"),
+        loc_id=1514,
     ),
 }

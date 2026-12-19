@@ -1,8 +1,7 @@
 from rule_builder.rules import True_, Has, HasAll
 
 from .data_structures import AreaData
-from .rule_helpers import has_area_unlock, has_keys
-
+from .rule_helpers import has_area_unlock, has_keys, has_any_elements
 
 areas: dict[str, AreaData] = {
     "Lyhamn": AreaData(
@@ -59,12 +58,16 @@ areas: dict[str, AreaData] = {
             "Trial of Aether B": HasAll("Combat", "Aether") & has_area_unlock("aether"),
             "Sundalan": True_(),
             "Swamp.Entrance": Has("Kama") & has_area_unlock("swamp"),
+            "Plains.Inn": HasAll("Filia", "Crossbow", "Chakram", "Cryo") & has_any_elements(2)
         },
     ),
     "Sundalan": AreaData(
         connections={
             "Aurum Plains": True_(),
         },
+    ),
+    "Plains.Inn": AreaData(
+        connections={},
     ),
     # TODO Use only one area for swamp now that it's more open ?
     # Entrance, before the Moss cow fight

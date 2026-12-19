@@ -109,6 +109,9 @@ item_groups: dict[str, list[str]] = {
         "Bolt Barrage",
         "Stardrop Counter",
         "Frost Reaver",
+        "Crescent Hail",
+        "Winter Palisade",
+        "Dicey Flurry",
     ],
     "Dish Recipe": [
         "Basic Ration",
@@ -195,6 +198,8 @@ item_groups: dict[str, list[str]] = {
         "Great Attractor",
         "Utility Belt I",
         "Utility Belt II",
+        "Eggscalibur",
+        "Uplifting Airbag",
     ],
     "Major Gem": [
         "Chipped Edge",

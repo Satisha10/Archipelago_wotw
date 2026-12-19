@@ -235,6 +235,7 @@ class ADWorld(World):
                 CanReachLocation("EternalSpring.WeaveNest"),
                 CanReachLocation("Aether.WeaveSpire"),
                 CanReachLocation("Cryo.WeaveSpire"),
+                CanReachLocation("Plains.Inn.WeaveNest"),
             )
         )
 

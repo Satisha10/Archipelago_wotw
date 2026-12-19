@@ -125,6 +125,24 @@ chests: dict[str, ChestData] = {
         rule=HasAll("Chakram", "Aether", "Filia") & Has("Fulcrum Mark", count=3) & has_any_elements(2),
         loc_id=348,
     ),
+    "Plains.EyeOfLibra": ChestData(
+        game_name="hub.south-05-1",
+        area="Aurum Plains",
+        loc_id=351,
+        rule=HasAll("Filia", "Crossbow", "Chakram") & has_any_elements(2),
+    ),
+    "Plains.Inn.A2": ChestData(
+        game_name="hub.hubInn-room-02",
+        area="Plains.Inn",
+        loc_id=352,
+        rule=HasAll("Kama", "Aether"),  # Remaining already there for reaching the area
+    ),
+    "Plains.Inn.A1": ChestData(
+        game_name="hub.hubInn-final",
+        area="Plains.Inn",
+        loc_id=353,
+        rule=HasAll("Kama", "Aether"),  # Bossfight, level 21 in vanilla
+    ),
     "Valley.ForkedRoad.East": ChestData(
         game_name="start.center-01-1",
         area="Koro Valley",
@@ -648,5 +666,12 @@ chests: dict[str, ChestData] = {
         area="Cryo.E",
         rule=HasAll("Cryo", "Physis", "Range", "Filia"),
         loc_id=459,
+    ),
+    "Cryo.Lake": ChestData(
+        game_name="swamp.lake-01",
+        area="Cryo.E",  # TODO Check if not reachable earlier
+        # Slash combat + Chakram for the enemy gauntlet that triggers after opening the 4th key chest.
+        rule=has_keys("Cryo Trial Mark", count=4) & HasAll("Cryo", "Slash Combat", "Chakram"),
+        loc_id=460,
     ),
 }
