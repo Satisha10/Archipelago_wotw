@@ -58,6 +58,8 @@ item_groups: dict[str, list[str]] = {
     "Element": [
         "Test",
         "Test2",
+    ],
+    "Aspect": [
         "Physis",
         "Aether",
         "Cryo",
@@ -78,7 +80,7 @@ item_groups: dict[str, list[str]] = {
     "Community level": [
         "Lyhamn level",
     ],
-    "Area unlock": [
+    "Area unlocks": [
         "Area unlock",
         "Dungeon unlock",
         "Overworld Area unlock",

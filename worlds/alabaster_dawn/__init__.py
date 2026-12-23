@@ -138,7 +138,7 @@ class ADWorld(World):
         if self.options.progressive_areas != ProgressiveAreas.option_combine:
             removed_items.add("Area unlock")
         if self.options.progressive_areas != ProgressiveAreas.option_false:
-            for item_name in item_groups["Area unlock"]:
+            for item_name in item_groups["Area unlocks"]:
                 if item_name not in ("Dungeon unlock", "Overworld Area unlock", "Area unlock"):
                     removed_items.add(item_name)
 
