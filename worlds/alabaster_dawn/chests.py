@@ -253,13 +253,13 @@ chests: dict[str, ChestData] = {
     ),
     "Valley.Crescent.East": ChestData(  # The superboss has reduced level, but still require Plains access to get levels
         game_name="start.north-01-3",
-        area="Aurum Plains",
+        area="Koro Valley",
         rule=Has("Slash Combat") & has_area_unlock("plains"),
         loc_id=256,
     ),
     "Valley.Crescent.South": ChestData(
         game_name="start.north-01-1",
-        area="Aurum Plains",
+        area="Koro Valley",
         loc_id=257,
     ),
     "Valley.ValleyEntrance.Bridge": ChestData(

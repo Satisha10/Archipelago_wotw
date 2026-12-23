@@ -17,7 +17,7 @@ has_blunt = Has("Hammer") | da_filter & (
         | HasAll("Dicey Flurry", "Cryo")
 )
 # Blunt range not needed now since bombs don't exist yet
-has_pierce = Has("Crossbow") | da_filter & (
+has_pierce = HasAny("Crossbow", "Spear") | da_filter & (
         HasAll("Bramble Quake", "Physis")
         | HasAll("Cragspike Salvo", "Physis")
         | HasAll("Winter Palisade", "Cryo")
