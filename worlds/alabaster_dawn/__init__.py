@@ -111,6 +111,8 @@ class ADWorld(World):
                 region.locations.append(dish_loc)
                 self.set_rule(dish_loc, dish_data.rule)
         """
+        create_events(self)
+
     def create_items(self) -> None:
         mworld = self.multiworld
         pool: list[ADItem] = []
@@ -225,8 +227,6 @@ class ADWorld(World):
         self.set_rule(event_location, rule)
 
     def set_rules(self) -> None:
-        create_events(self)
-
         self.set_completion_rule(
             AtLeast(
                 self.options.weave_goal.value,
