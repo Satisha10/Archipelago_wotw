@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from math import ceil, floor
-from typing import TYPE_CHECKING, cast, Any
+from typing import TYPE_CHECKING, cast, Any, Callable
 
 if TYPE_CHECKING:
     from BaseClasses import CollectionState, MultiWorld
@@ -382,3 +382,13 @@ def compute_energy(data: tuple[str, int],
     if not state.has(weapon, player):
         return IMPOSSIBLE_COST
     return weapon_data[weapon][1] * times
+
+diff_convert = {"moki": 0, "gorlek": 1, "kii": 2, "unsafe": 3}
+
+
+def is_rule_needed(rule: tuple[str, str, set[str], Callable], max_diff: int, excluded_tags: set[str]) -> bool:
+    if diff_convert[rule[1]] > max_diff:
+        return False
+    if excluded_tags & rule[2]:
+        return False
+    return True

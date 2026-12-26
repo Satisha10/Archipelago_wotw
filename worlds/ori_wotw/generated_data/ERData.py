@@ -31,15 +31,15 @@ doors_vanilla: list[tuple[str, str]] = [  # Vanilla door connections
     ('InnerWellspring.Teleporter (Door)', 'OuterWellspring.TopDoor (Door)'),
     ('WoodsEntry.FamilyHut (Door)', 'WoodsEntry.FamilyHutInside (Door)'),
     ('WoodsEntry.FamilyHutInside (Door)', 'WoodsEntry.FamilyHut (Door)'),
+    ('WeepingRidge.WillowEntranceLedge (Door)', 'WillowsEnd.Entry (Door)'),
     ('UpperReach.TreeRoom (Door)', 'UpperReach.SeedHut (Door)'),
     ('UpperReach.SeedHut (Door)', 'UpperReach.TreeRoom (Door)'),
     ('UpperWastes.OutsideRuins (Door)', 'WindtornRuins.UpperRuinsDoor (Door)'),
     ('WindtornRuins.UpperRuinsDoor (Door)', 'UpperWastes.OutsideRuins (Door)'),
-    ('WeepingRidge.WillowEntranceLedge (Door)', 'WillowsEnd.Entry (Door)'),
     ('WillowsEnd.Entry (Door)', 'WeepingRidge.WillowEntranceLedge (Door)'),
     ('WillowsEnd.Upper (Door)', 'WillowsEnd.ShriekArena (Door)'),
-    ('WillowsEnd.ShriekArena (Door)', 'WillowsEnd.Upper (Door)')
-    ]
+    ('WillowsEnd.ShriekArena (Door)', 'WillowsEnd.Upper (Door)'),
+]
 
 
 doors_map: dict[str, int] = {  # Mapping to door ID
@@ -67,12 +67,12 @@ doors_map: dict[str, int] = {  # Mapping to door ID
     "InnerWellspring.Teleporter (Door)": 22,
     "WoodsEntry.FamilyHut (Door)": 25,
     "WoodsEntry.FamilyHutInside (Door)": 26,
+    "WeepingRidge.WillowEntranceLedge (Door)": 29,
     "UpperReach.TreeRoom (Door)": 23,
     "UpperReach.SeedHut (Door)": 24,
     "UpperWastes.OutsideRuins (Door)": 27,
     "WindtornRuins.UpperRuinsDoor (Door)": 28,
-    "WeepingRidge.WillowEntranceLedge (Door)": 29,
     "WillowsEnd.Entry (Door)": 30,
-    "WillowsEnd.Upper (Door)": 31,
-    "WillowsEnd.ShriekArena (Door)": 32
-    }
+    "WillowsEnd.Upper (Door)": 32,
+    "WillowsEnd.ShriekArena (Door)": 31,
+}
