@@ -5,7 +5,6 @@ See https://github.com/Satisha10/APworld_wotw_extractors for the code.
 Generated with `extract_rules.py`.
 """
 
-
 doors_vanilla: list[tuple[str, str]] = [  # Vanilla door connections
     ('GladesTown.TwillenHome (Door)', 'GladesTown.KeyMokiHutInside (Door)'),
     ('GladesTown.KeyMokiHutInside (Door)', 'GladesTown.TwillenHome (Door)'),

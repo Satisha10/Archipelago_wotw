@@ -5,7 +5,6 @@ See https://github.com/Satisha10/APworld_wotw_extractors for the code.
 Generated with `extract_rules.py`.
 """
 
-
 # key: region name. Tuple: (whether spawning there is allowed, X coordinate, Y coordinate)
 region_table: dict[str, tuple[bool, int, int]] = {
     "ExternalStates": (False, 0, 0),

@@ -5,7 +5,6 @@ See https://github.com/Satisha10/APworld_wotw_extractors for the code.
 Generated with `extract_rules.py`.
 """
 
-
 entrance_table: list[str] = [
     "Menu -> DepthsLight",
     "Menu -> RuinsDoor",

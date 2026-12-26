@@ -5,7 +5,6 @@ See https://github.com/Satisha10/APworld_wotw_extractors for the code.
 Generated with `extract_rules.py`.
 """
 
-
 refills: dict[str, tuple[int, int, int]] = {  # key: region name. Tuple: (amount of life bulbs, energy restored, refill type)
     # For refill type: 0 is no refill, 1 is Checkpoint, 2 is Full refill.
     "ExternalStates": (0, 0, 0),

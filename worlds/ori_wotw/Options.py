@@ -5,6 +5,8 @@ from Options import (Choice, Toggle, DefaultOnToggle, PerGameCommonOptions, Opti
 from dataclasses import dataclass
 
 
+# TODO Reorder options and groups
+# TODO update presets
 class LogicDifficulty(Choice):
     """
     Difficulty of the logic.
@@ -15,7 +17,7 @@ class LogicDifficulty(Choice):
     - **unsafe**: Very hard and unverified paths. Warning: some paths are **extremely hard**.
     """
     display_name = "Logic difficulty"
-    rich_text_doc = True
+
     default = 0
     option_moki = 0
     option_gorlek = 1
@@ -27,6 +29,7 @@ class LogicDifficulty(Choice):
 
 
 class Glitches(Toggle):
+    # TODO Update for Kii
     """
     Whether the logic includes paths with glitches. The required tricks depend on the logic difficulty.
 
@@ -36,9 +39,65 @@ class Glitches(Toggle):
     - **Unsafe**: everything else.
     """
     display_name = "Glitches"
-    rich_text_doc = True
 
 
+class ExcludedGlitches(OptionSet):
+    # TODO UT glitch behavior ? Kii glitches from the guideline ?
+    """
+    Select glitches and tricks that should not be in logic. Refer to the 'Glitches' option description to see what
+    glitches are included in each difficulty.
+
+    Possible values:
+    "ShurikenBreak", "SwordSJump", "HammerSJump", "SentryBurn", "RemoveKillPlane", "SentryBreak",
+    "HammerBreak", "SpearBreak", "LaunchSwap", "FlashSwap", "SentrySwap", "BlazeSwap", "AbilitySwap",
+    "Wavedash", "RegenJump", "GrenadeJump", "GrenadeCancel", "BowCancel", "SwordJump", "GrenadeRedirect",
+    "SentryRedirect", "PauseFloat", "GlideJump", "AerialHammerJump", "GlideHammerJump", "CoyoteHammerJump",
+    "WallHammerJump", "GroundedHammerJump", "HammerExtension", "SpearJump", "GlideBashChain",
+    "DoubleJumpBashChain", "DashBashChain", "LaunchBashChain"
+    """
+    display_name = "Excluded Glitches"
+    valid_keys = [
+        # Gorlek glitches
+        "ShurikenBreak",
+        "SwordSJump",
+        "HammerSJump",
+        "SentryBurn",
+        "RemoveKillPlane",
+        # Unsafe/Kii
+        "SentryBreak",
+        "HammerBreak",
+        "SpearBreak",
+        "LaunchSwap",
+        "FlashSwap",
+        "SentrySwap",
+        "BlazeSwap",
+        "AbilitySwap",
+        "Wavedash",
+        "RegenJump",
+        "GrenadeJump",
+        "GrenadeCancel",
+        "BowCancel",
+        "SwordJump",
+        "GrenadeRedirect",
+        "SentryRedirect",
+        "PauseFloat",
+        "GlideJump",
+        "AerialHammerJump",
+        "GlideHammerJump",
+        "CoyoteHammerJump",
+        "WallHammerJump",
+        "GroundedHammerJump",
+        "HammerExtension",
+        "SpearJump",
+        "GlideBashChain",
+        "DoubleJumpBashChain",
+        "DashBashChain",
+        "LaunchBashChain",
+    ]
+    default = frozenset()
+
+
+# TODO Rename teleporters to match item names
 class StartingLocation(Choice):
     """
     Choose the starting location.
@@ -51,7 +110,6 @@ class StartingLocation(Choice):
     - **random_loc**: Spawn at a random location (usually placed on a checkpoint).
     """
     display_name = "Starting location"
-    rich_text_doc = True
 
     option_vanilla = 0
     option_burrows = 1
@@ -99,7 +157,6 @@ class Goal(OptionSet):
       If only one_random is selected, it will choose among all goals.
     """
     display_name = "Goal"
-    rich_text_doc = True
     valid_keys = ["trees", "wisps", "quests", "relics", "one_random"]
     default = frozenset(["trees"])
 
@@ -133,7 +190,7 @@ class FragmentsCount(Range):
     default = 5
 
 
-class RandomizeDoors(Choice):
+class RandomizeEntrances(Choice):
     """
     Randomize entrances between the doors.
 
@@ -141,7 +198,7 @@ class RandomizeDoors(Choice):
     - **coupled** (or enabled or true): randomize doors 2 by 2 (going back will put you where you entered the door).
     - **decoupled**: the entrances are fully shuffled for both entering and exiting a door.
     """
-    display_name = "Randomize Doors"
+    display_name = "Randomize Entrances"
     option_disabled = 0
     option_coupled = 1
     option_decoupled = 2
@@ -186,12 +243,17 @@ class Unpopular(Toggle):
     Enable unpopular paths for unsafe.
 
     These involve tedious or extremely hard tricks. No effect without unsafe and glitches.
+    If one of these paths happen to be forced progression, you will likely regret enabling that.
     """
     display_name = "Unpopular paths"
 
 
 class DeathLink(NamedRange):
-    """Disable/enable death link. Set this to a non-zero integer to specify how many deaths are needed to trigger it."""
+    """Disable/enable DeathLink.
+
+    Set this to a **non-zero integer** to specify **how many deaths** are needed to trigger it.
+    Set it to 0 or 'disable' to **disable DeathLink**.
+    """
     display_name = "DeathLink amnesty"
     range_start = 0
     range_end = 99
@@ -253,7 +315,6 @@ class NoCombat(OptionSet):
     - **bosses**: Bosses like Kwolok, Mora and Shriek's combat phases are skipped
     """
     display_name = "No Combat"
-    rich_text_doc = True
     valid_keys = ["everything", "shrines", "arenas", "demi bosses", "bosses"]
     default = frozenset()
 
@@ -278,7 +339,6 @@ class Quests(Choice):
       still in the pool.
     """
     display_name = "Quests"
-    rich_text_doc = True
     option_all = 0
     option_no_hand = 1
     option_none = 2
@@ -301,12 +361,12 @@ class GladesDone(Toggle):
 
 
 class SpawnSword(DefaultOnToggle):
-    """Choose to have Sword at the beginning."""
+    """Choose to have **Sword** at the beginning."""
     display_name = "Spawn with Sword"
 
 
 class SpawnRegenerate(Toggle):
-    """Choose to have Regenerate at the beginning."""
+    """Choose to have **Regenerate** at the beginning."""
     display_name = "Spawn with Regenerate"
 
 
@@ -358,6 +418,7 @@ option_groups = [
     OptionGroup("Seed Settings", [
         LogicDifficulty,
         Glitches,
+        ExcludedGlitches,
         StartingLocation,
         Goal,
         RelicCount,
@@ -365,7 +426,7 @@ option_groups = [
         FragmentsRequired,
         FragmentsCount,
         HardMode,
-        RandomizeDoors,
+        RandomizeEntrances,
         FreeRegenerate,
         FreeTeleporters,
         QualityOfLife,
@@ -412,6 +473,7 @@ option_groups = [
 class WotWOptions(PerGameCommonOptions):
     difficulty: LogicDifficulty  # Seed Settings
     glitches: Glitches
+    excluded_glitches: ExcludedGlitches
     spawn: StartingLocation
     goal: Goal
     relic_count: RelicCount
@@ -421,7 +483,7 @@ class WotWOptions(PerGameCommonOptions):
     hard_mode: HardMode
     free_regenerate: FreeRegenerate
     free_teleporters: FreeTeleporters
-    door_rando: RandomizeDoors
+    entrance_rando: RandomizeEntrances
     qol: QualityOfLife
     hints: ShrineTrialHints
     zone_hints: ZoneHints

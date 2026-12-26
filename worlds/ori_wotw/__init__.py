@@ -1,16 +1,7 @@
 """Definition of the World class and world structure for Ori and the Will of the Wisps."""
 
-
-# TODO list spawn items:
-# Make the new spawn points
-# Put new spawn locs outside of data files (or add them auto)
-# New spawn options: vanilla, TP, random TP (with weights ?), random anchor
-# UT support for random name + add spawn info to slot data
-# Change KS logic for spawn ? Also add early KS data
-
 from __future__ import annotations
 
-import logging
 from typing import Any, Callable
 from collections import Counter
 
@@ -25,24 +16,16 @@ from .generated_data.Entrances import entrance_table
 from .generated_data.Refills import refill_events
 from .generated_data.Locations import loc_table
 from .generated_data.Quests import quest_table
-from .generated_data.DoorData import doors_map, doors_vanilla
+from .generated_data.ERData import doors_map, doors_vanilla
 from .generated_data.Items import item_table
-from .generated_data.Rules import (
-    set_moki_rules,
-    set_gorlek_rules,
-    set_gorlek_glitched_rules,
-    set_kii_rules,
-    set_kii_glitched_rules,
-    set_unsafe_rules,
-    set_unsafe_glitched_rules
-)
+from .generated_data.Rules import create_rules
 
 from .data.SpawnData import spawn_data
 from .data.ItemsIcons import get_item_iconpath
 from .data.LocationGroups import loc_sets, location_regions
 from .data.ItemGroups import item_groups
 
-from .Options import WotWOptions, option_groups, LogicDifficulty, Quests, StartingLocation, RandomizeDoors
+from .Options import WotWOptions, option_groups, LogicDifficulty, Quests, StartingLocation, RandomizeEntrances
 from .Presets import options_presets
 from .AdditionalRules import combat_rules, unreachable_rules, ut_combat_rules
 from .ERGenerator import generate_er_connections
@@ -58,6 +41,7 @@ class WotWWeb(WebWorld):
         "setup/en",
         ["Satisha"]
     )]
+    rich_text_options_doc = True
     options_presets = options_presets
     option_groups = option_groups
     bug_report_page = "https://discord.com/channels/731205301247803413/1272952565843103765"
@@ -76,7 +60,7 @@ class WotWWorld(World):
     location_name_to_id = loc_table
 
     item_name_groups = item_groups
-    location_name_groups = location_regions  # TODO Convert list to set (not directly in LocationGroups though)
+    location_name_groups = location_regions
 
     options_dataclass = WotWOptions
     options: WotWOptions
@@ -260,8 +244,6 @@ class WotWWorld(World):
                         total_weight -= weight
             self.spawn_region_name = spawn_dict_reverse[options.spawn.value]
         self.spawn_area = str.split(self.spawn_region_name, ".")[0]
-        # TODO Debug, remove when generation stable ?
-        logging.info(f"Ori WotW: Spawn {self.spawn_region_name} for player {self.player}")
 
         # Selection of a random goal
         if "one_random" in options.goal:
@@ -363,9 +345,9 @@ class WotWWorld(World):
                 self.options.fragments_count.value = slot_data["total_frag"]
             if slot_data["door_rando"]:  # The `door_rando` key is associated with a bool
                 # Coupled and decoupled behave the same for UT since the pairings are directly used
-                self.options.door_rando.value = RandomizeDoors.option_coupled
+                self.options.entrance_rando.value = RandomizeEntrances.option_coupled
             else:
-                self.options.door_rando.value = RandomizeDoors.option_disabled
+                self.options.entrance_rando.value = RandomizeEntrances.option_disabled
             self.options.free_teleporters.value = slot_data["free_tp"]
             self.options.free_regenerate.value = slot_data["regen"]
             self.options.ut_config.value = slot_data["ut_config"]
@@ -697,27 +679,14 @@ class WotWWorld(World):
         difficulty = options.difficulty
 
         # Add the basic rules.
-        set_moki_rules(self)
+        create_rules(self)
         combat_rules(self)
         unreachable_rules(self)
 
-        # Add rules depending on the logic difficulty.
         if difficulty == LogicDifficulty.option_moki:
             # Extra rule for a location that is inaccessible in the lowest difficulty.
             add_rule(self.get_entrance("WestPools.Teleporter -> WestPools.BurrowOre"),
                      lambda state: state.has_all(("Burrow", "Clean Water", "Water Dash"), player), "or")
-        if difficulty >= LogicDifficulty.option_gorlek:
-            set_gorlek_rules(self)
-            if options.glitches:
-                set_gorlek_glitched_rules(self)
-        if difficulty >= LogicDifficulty.option_kii:
-            set_kii_rules(self)
-            if options.glitches:
-                set_kii_glitched_rules(self)
-        if difficulty == LogicDifficulty.option_unsafe:
-            set_unsafe_rules(self)
-            if options.glitches:
-                set_unsafe_glitched_rules(self)
 
         # Add victory condition
         victory_conn = self.get_region("WillowsEnd.ShriekArena").connect(self.get_region("Victory"))
@@ -739,7 +708,7 @@ class WotWWorld(World):
                          "LowerWastes.BurrowTree",
                          "WeepingRidge.LaunchTree",
                          ]:
-                add_rule(victory_conn, lambda s, tree_name=tree: s.can_reach_region(tree_name, player))  # TODO check
+                add_rule(victory_conn, lambda s, tree_name=tree: s.can_reach_region(tree_name, player))
                 # The entrance checks for regions, so we need to add an indirect condition
                 self.multiworld.register_indirect_condition(self.get_region(tree), victory_conn)
 
@@ -898,6 +867,7 @@ class WotWWorld(World):
         # Same as above, the location must be reachable
         self.connect_to_menu("RemoveRegionRegen", rule=lambda s: s.has("Victory", player))
 
+        # TODO Update these rules as well
         # UT Glitched support
         re_gen_passthrough = getattr(self.multiworld, "re_gen_passthrough", {})
         if re_gen_passthrough and self.game in re_gen_passthrough:
@@ -987,7 +957,7 @@ class WotWWorld(World):
             ut_combat_rules(self, one_level=one_level, max_logic=max_logic)
 
     def connect_entrances(self) -> None:
-        if self.options.door_rando != RandomizeDoors.option_disabled:
+        if self.options.entrance_rando != RandomizeEntrances.option_disabled:
 
             # Universal Tracker support
             re_gen_passthrough = getattr(self.multiworld, "re_gen_passthrough", {})
@@ -1001,10 +971,10 @@ class WotWWorld(World):
                     self.get_region(entry).connect(self.get_region(target[:-7]))
 
             else:  # Non-UT: randomize entrances and fetch the output formatted for slot_data
-                coupled = self.options.door_rando == RandomizeDoors.option_coupled
+                coupled = self.options.entrance_rando == RandomizeEntrances.option_coupled
                 self.er_door_ids = generate_er_connections(self, coupled=coupled)
 
-        else:  # door_rando not used: vanilla connections
+        else:  # entrance_rando not used: vanilla connections
             for entry, target in doors_vanilla:
                 self.get_region(entry).connect(self.get_region(target))
 
@@ -1098,9 +1068,9 @@ class WotWWorld(World):
             "glades_done": bool(options.glades_done),
             "shop_icons": icons_paths,
             "bonus": bool(options.extra_bonus or options.skill_upgrade),
-            "door_rando": bool(options.door_rando != RandomizeDoors.option_disabled),
+            "door_rando": bool(options.entrance_rando != RandomizeEntrances.option_disabled),
             "door_connections": self.er_door_ids,
-            "decoupled": bool(options.door_rando == RandomizeDoors.option_decoupled),
+            "decoupled": bool(options.entrance_rando == RandomizeEntrances.option_decoupled),
             "relic_locs": self.relic_placements,
             "launch_frag": options.fragments_required.value if options.launch_fragments else 0,
             "total_frag": options.fragments_count.value,  # Only used by UT

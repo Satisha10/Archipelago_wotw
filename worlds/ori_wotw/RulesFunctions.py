@@ -386,9 +386,16 @@ def compute_energy(data: tuple[str, int],
 diff_convert = {"moki": 0, "gorlek": 1, "kii": 2, "unsafe": 3}
 
 
-def is_rule_needed(rule: tuple[str, str, set[str], Callable], max_diff: int, excluded_tags: set[str]) -> bool:
-    if diff_convert[rule[1]] > max_diff:
+def is_rule_needed(
+    rule: tuple[str, str, set[str], Callable[[CollectionState], bool]],
+    max_diff: int,
+    excluded_tags: set[str],
+    glitched: bool,
+) -> bool:
+    if diff_convert[rule[1]] > max_diff:  # Higher difficulty than wanted
         return False
-    if excluded_tags & rule[2]:
+    if rule[2] and not glitched:  # There are glitches in the rule and the option disables them
+        return False
+    if excluded_tags & rule[2]:  # A glitch is excluded in the options
         return False
     return True

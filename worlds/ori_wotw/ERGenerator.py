@@ -9,7 +9,7 @@ if TYPE_CHECKING:
     from . import WotWWorld
     from BaseClasses import Entrance
 
-from .generated_data.DoorData import doors_map
+from .generated_data.ERData import doors_map
 from .generated_data.Regions import region_table
 
 class Groups(IntEnum):
