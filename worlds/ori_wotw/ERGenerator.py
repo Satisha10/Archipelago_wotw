@@ -163,7 +163,7 @@ groups: dict[Groups, list[str]] = {
 
 class ERGeneratorWotW:
     """
-    Generator for door randomization.
+    Generator for entrance randomization.
 
     The algorithm ignores logic for the placements, and only rely on the map structure. The restrictions between the
     groups prevent the placements that would make some doors unreachable once logic is applied.
@@ -269,7 +269,7 @@ def generate_er_connections(world: WotWWorld, coupled: bool) -> list[int]:
     """Randomize and create the entrances between the doors. Return the pairing data to send through slot_data."""
     max_reachability_attempts = 20
     reachability_attempt = 1
-# While loop in order to be able to retry the door randomizer if any region is unreachable after generation
+    # While loop in order to be able to retry the entrance randomization if any region is unreachable after generation
     while True:
         max_attempts = 10
         current_attempt = 1

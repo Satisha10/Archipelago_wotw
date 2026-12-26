@@ -89,14 +89,14 @@ class WotWWorld(World):
     def collect(self, state: CollectionState, item: Item) -> bool:
         change = super().collect(state, item)
         # Ask to update the max resources and the refills on the next call to `RulesFunctions.has_enough_resources`
-        # or `RulesFunctions.has_enough_max_health`
-        if change and item.name in ("Health Fragment",
+        # or `RulesFunctions.has_enough_max_life`
+        if change and item.name in ("Life Fragment",
                                     "Energy Fragment",
-                                    "EastHollow.ForestsVoice",
-                                    "LowerReach.ForestsMemory",
-                                    "UpperDepths.ForestsEyes",
-                                    "WestPools.ForestsStrength",
-                                    "WindtornRuins.Seir",):
+                                    "Hollow.Kwolok.Met",
+                                    "Reach.HighestReach.Completed",
+                                    "Depths.BreakingMould.Completed",
+                                    "Pools.LostParadise.Completed",
+                                    "World.SeirSkill",):
             state.wotw_resource_stale[self.player] = True
         # Ask to update the combat data on the next call to `RulesFunctions.compute_combat`
         elif change and item.name in ("Hammer",
@@ -121,14 +121,14 @@ class WotWWorld(World):
     def remove(self, state: CollectionState, item: Item) -> bool:
         change = super().remove(state, item)
         # Ask to update the max resources and the refills on the next call to `RulesFunctions.has_enough_resources`
-        # or `RulesFunctions.has_enough_max_health`
-        if change and item.name in ("Health Fragment",
+        # or `RulesFunctions.has_enough_max_life`
+        if change and item.name in ("Life Fragment",
                                     "Energy Fragment",
-                                    "EastHollow.ForestsVoice",
-                                    "LowerReach.ForestsMemory",
-                                    "UpperDepths.ForestsEyes",
-                                    "WestPools.ForestsStrength",
-                                    "WindtornRuins.Seir",):
+                                    "Hollow.Kwolok.Met",
+                                    "Reach.HighestReach.Completed",
+                                    "Depths.BreakingMould.Completed",
+                                    "Pools.LostParadise.Completed",
+                                    "World.SeirSkill",):
             state.wotw_resource_stale[self.player] = True
         # Ask to update the combat data on the next call to `RulesFunctions.compute_combat`
         elif change and item.name in ("Hammer",
@@ -216,10 +216,10 @@ class WotWWorld(World):
             "UpperDepths.Teleporter": (StartingLocation.option_depths, 10),
             "EastPools.Teleporter": (StartingLocation.option_eastpools, 7),
             "WestPools.Teleporter": (StartingLocation.option_westpools, 7),
-            "LowerWastes.WestTP": (StartingLocation.option_westwastes, 5),
-            "LowerWastes.EastTP": (StartingLocation.option_eastwastes, 5),
-            "UpperWastes.NorthTP": (StartingLocation.option_outerruins, 5),
-            "WindtornRuins.RuinsTP": (StartingLocation.option_innerruins, 3),
+            "LowerWastes.FeedingGroundsTP": (StartingLocation.option_westwastes, 5),
+            "LowerWastes.CentralTP": (StartingLocation.option_eastwastes, 5),
+            "UpperWastes.Teleporter": (StartingLocation.option_outerruins, 5),
+            "WindtornRuins.Teleporter": (StartingLocation.option_innerruins, 3),
             "WillowsEnd.InnerTP": (StartingLocation.option_willow, 3),
             "WillowsEnd.ShriekArena": (StartingLocation.option_shriek, 3),
         }
@@ -343,7 +343,7 @@ class WotWWorld(World):
             if slot_data["launch_frag"] != 0:
                 self.options.launch_fragments.value = True
                 self.options.fragments_count.value = slot_data["total_frag"]
-            if slot_data["door_rando"]:  # The `door_rando` key is associated with a bool
+            if slot_data["entr_rando"]:  # The `entr_rando` key is associated with a bool
                 # Coupled and decoupled behave the same for UT since the pairings are directly used
                 self.options.entrance_rando.value = RandomizeEntrances.option_coupled
             else:
@@ -419,9 +419,10 @@ class WotWWorld(World):
                 spawn_loc = WotWLocation(player, name, self.location_name_to_id[name], menu_region)
                 menu_region.locations.append(spawn_loc)
 
+        # TODO Limit that to small multiworlds ?
         if options.spawn != StartingLocation.option_vanilla:
             # Spawn items are local, and exclude Launch from them (except in late game areas)
-            if self.spawn_area in ("WillowsEnd", "WeepingRidge"):
+            if self.spawn_area == "Willow":
                 item_rule = lambda item: item.player == self.player and item.name != "Launch Fragment"
             else:
                 item_rule = (lambda item: item.player == self.player
@@ -462,22 +463,22 @@ class WotWWorld(World):
         # Put keystones in sphere 1
         if not options.no_ks and items_data.early_ks > 0:
             self.multiworld.early_items[self.player]["Keystone"] = items_data.early_ks
-        # Give health and regenerate to fulfill the region requirements
+        # Give life and regenerate to fulfill the region requirements
         if options.difficulty == LogicDifficulty.option_moki:
-            spawn_hf = items_data.moki_hf
+            spawn_lf = items_data.moki_hf
             regen_spawn = bool(items_data.require_regen and not options.free_regenerate)
         elif options.difficulty == LogicDifficulty.option_gorlek:
-            spawn_hf = items_data.gorlek_hf
+            spawn_lf = items_data.gorlek_hf
             regen_spawn = bool(items_data.require_regen and not options.free_regenerate)
         elif options.difficulty == LogicDifficulty.option_kii:
-            spawn_hf = items_data.kii_hf
+            spawn_lf = items_data.kii_hf
             regen_spawn = False
         else:  # options.difficulty == LogicDifficulty.option_unsafe
-            spawn_hf = 0
+            spawn_lf = 0
             regen_spawn = False
-        for _ in range(spawn_hf):  # Give Health Fragments from the pool
-            mworld.push_precollected(self.create_item("Health Fragment"))
-            skipped_items.append("Health Fragment")
+        for _ in range(spawn_lf):  # Give Life Fragments from the pool
+            mworld.push_precollected(self.create_item("Life Fragment"))
+            skipped_items.append("Life Fragment")
         if regen_spawn:  # Give Regenerate if needed
             mworld.push_precollected(self.create_item("Regenerate"))
             skipped_items.append("Regenerate")
@@ -563,27 +564,27 @@ class WotWWorld(World):
             removed_items.append("Keystone")
 
         if options.vanilla_shop_upgrades:
-            shop_items = {"OpherShop.ExplodingSpike": "Exploding Spear",
-                          "OpherShop.ShockSmash": "Hammer Shockwave",
-                          "OpherShop.StaticStar": "Static Shuriken",
-                          "OpherShop.ChargeBlaze": "Charge Blaze",
-                          "OpherShop.RapidSentry": "Rapid Sentry",
-                          "OpherShop.WaterBreath": "Water Breath",
-                          "TwillenShop.Overcharge": "Overcharge",
-                          "TwillenShop.TripleJump": "Triple Jump",
-                          "TwillenShop.Wingclip": "Wingclip",
-                          "TwillenShop.Swap": "Swap",
-                          "TwillenShop.LightHarvest": "Light Harvest",
-                          "TwillenShop.Vitality": "Vitality",
-                          "TwillenShop.Energy": "Energy (Shard)",
-                          "TwillenShop.Finesse": "Finesse"}
+            shop_items = {"Shop.Opher.Slot2": "Exploding Spear",
+                          "Shop.Opher.Slot4": "Hammer Shockwave",
+                          "Shop.Opher.Slot6": "Static Shuriken",
+                          "Shop.Opher.Slot8": "Charge Blaze",
+                          "Shop.Opher.Slot10": "Rapid Sentry",
+                          "Shop.Opher.Slot12": "Water Breath",
+                          "Shop.Twillen.Slot1": "Overcharge",
+                          "Shop.Twillen.Slot2": "Triple Jump",
+                          "Shop.Twillen.Slot3": "Wingclip",
+                          "Shop.Twillen.Slot4": "Swap",
+                          "Shop.Twillen.Slot5": "Light Harvest",
+                          "Shop.Twillen.Slot6": "Vitality",
+                          "Shop.Twillen.Slot7": "Energy (Shard)",
+                          "Shop.Twillen.Slot8": "Finesse"}
             for location, item in shop_items.items():
                 loc = self.get_location(location)
                 loc.place_locked_item(self.create_item(item))
                 removed_items.append(item)
 
         if options.launch_on_seir:
-            self.get_location("WindtornRuins.Seir").place_locked_item(self.create_item("Launch"))
+            self.get_location("Ruins.Wisp").place_locked_item(self.create_item("Launch"))
             removed_items.append("Launch")
 
         if options.launch_fragments:
@@ -618,7 +619,7 @@ class WotWWorld(World):
 
         if options.difficulty == LogicDifficulty.option_moki:
             # Exclude a location that is inaccessible in the lowest difficulty.
-            skipped_loc = self.get_location("WestPools.BurrowOre")
+            skipped_loc = self.get_location("Pools.Escape.RevisitOre")
             skipped_loc.progress_type = LocationProgressType.EXCLUDED
 
         if "relics" in options.goal:  # Put the relics at random places in the areas
@@ -685,7 +686,7 @@ class WotWWorld(World):
 
         if difficulty == LogicDifficulty.option_moki:
             # Extra rule for a location that is inaccessible in the lowest difficulty.
-            add_rule(self.get_entrance("WestPools.Teleporter -> WestPools.BurrowOre"),
+            add_rule(self.get_entrance("WestPools.Teleporter -> Pools.Escape.RevisitOre"),
                      lambda state: state.has_all(("Burrow", "Clean Water", "Water Dash"), player), "or")
 
         # Add victory condition
@@ -693,20 +694,20 @@ class WotWWorld(World):
         set_rule(victory_conn, lambda s: s.has_any(("Sword", "Hammer"), player)
                          and s.has_all(("Double Jump", "Dash", "Bash", "Grapple", "Glide", "Burrow", "Launch"), player))
         if "trees" in options.goal:
-            for tree in ["MarshSpawn.RegenTree",
-                         "MarshSpawn.DamageTree",
-                         "HowlsDen.SwordTree",
-                         "HowlsDen.DoubleJumpTree",
-                         "MarshPastOpher.BowTree",
-                         "WestHollow.DashTree",
-                         "EastHollow.BashTree",
-                         "GladesTown.DamageTree",
-                         "InnerWellspring.GrappleTree",
-                         "UpperPools.SwimDashTree",
-                         "UpperReach.LightBurstTree",
-                         "LowerDepths.FlashTree",
-                         "LowerWastes.BurrowTree",
-                         "WeepingRidge.LaunchTree",
+            for tree in ["Marsh.RegenerateTree",
+                         "Marsh.AncestralLightTree",
+                         "Marsh.SwordTree",
+                         "Marsh.DoubleJumpTree",
+                         "Marsh.BowTree",
+                         "Hollow.DashTree",
+                         "Hollow.BashTree",
+                         "Glades.AncestralLightTree",
+                         "Wellspring.GrappleTree",
+                         "Pools.WaterDashTree",
+                         "Reach.GrenadeTree",
+                         "Depths.FlashTree",
+                         "Wastes.BurrowTree",
+                         "Woods.LaunchTree",
                          ]:
                 add_rule(victory_conn, lambda s, tree_name=tree: s.can_reach_region(tree_name, player))
                 # The entrance checks for regions, so we need to add an indirect condition
@@ -737,18 +738,20 @@ class WotWWorld(World):
 
         # Rules for specific options
         if options.qol:
-            self.precollect_event("GladesTown.TuleySpawned")
-            self.get_region("WoodsEntry.LastTreeBranch").connect(self.get_region("WoodsEntry.TreeSeed"))
+            self.precollect_event("Glades.TuleySpawned")
+            self.get_region("Woods.TreeKeeper.Branch").connect(self.get_region("Woods.Seed"))
         if options.better_spawn:
-            self.precollect_event("MarshSpawn.HowlBurnt")
-            self.precollect_event("HowlsDen.BoneBarrier")
-            self.precollect_event("EastPools.EntryLever")
-            self.precollect_event("UpperWastes.LeverDoor")
+            self.precollect_event("Marsh.HowlDefeated")
+            self.precollect_event("Marsh.Den.BottomAreaWall")
+            self.precollect_event("Wastes.MissilePuzzles.LeverDoor")
+            self.precollect_event("Pools.EntranceLever")
+            self.precollect_event("Woods.GiantSkull.Corruption")
 
         if "everything" in options.no_combat or "bosses" in options.no_combat:
             for entrance in ("ExternalStates -> SkipKwolok",
                              "ExternalStates -> SkipMora1",
-                             "ExternalStates -> SkipMora2"):
+                             "ExternalStates -> SkipMora2",
+                             "ExternalStates -> SkipWillowStone",):
                 set_rule(self.get_entrance(entrance), lambda s: True)
         else:  # Connect these events when the seed is completed, to make them reachable.
             set_rule(self.get_entrance("ExternalStates -> SkipKwolok"),
@@ -757,44 +760,45 @@ class WotWWorld(World):
                      lambda s: s.has("Victory", player))
             set_rule(self.get_entrance("ExternalStates -> SkipMora2"),
                      lambda s: s.has("Victory", player))
+            set_rule(self.get_entrance("ExternalStates -> SkipWillowStone"),
+                     lambda s: s.has("Victory", player))
         if "everything" in options.no_combat or "shrines" in options.no_combat:
             for entrance in (
-                        "DenShrine -> HowlsDen.CombatShrineCompleted",
-                        "MarshShrine -> MarshPastOpher.CombatShrineCompleted",
-                        "GladesShrine -> WestGlades.CombatShrineCompleted",
-                        "WoodsShrine -> WoodsMain.CombatShrineCompleted",
-                        "DepthsShrine -> LowerDepths.CombatShrineCompleted"):
+                        "Marsh.Trial.CombatShrineCompleted",
+                        "Marsh.Den.CombatShrineCompleted",
+                        "Depths.CombatShrineCompleted",
+                        "Woods.CombatShrineCompleted",
+                        "Glades.CombatShrineCompleted",):
                 set_rule(self.get_entrance(entrance), lambda s: True)
         if "everything" in options.no_combat or "arenas" in options.no_combat:
-            self.precollect_event("MarshSpawn.CaveFight")
-            self.precollect_event("LowerReach.ArenaBeaten")
-            self.precollect_event("MarshSpawn.BurrowArena")
+            self.precollect_event("Marsh.TokkCave.LizardFight")
+            self.precollect_event("Marsh.Sand.Fight")
+            self.precollect_event("Reach.WispClimb.Fight")
             self.precollect_event("HowlsDen.DoubleJumpTreeCombat")
-            self.precollect_event("WeepingRidge.ElevatorFightCompleted")
+            self.precollect_event("Woods.Ridge.ElevatorFight")
             self.precollect_event("InnerWellspring.SpinArena")
-            self.precollect_event("EastPools.FightArenas")
+            self.precollect_event("EastPools.FightArenas")  # TODO These + Pools for both arenas
         if "everything" in options.no_combat or "demi bosses" in options.no_combat:
-            self.precollect_event("MarshSpawn.HowlBurnt")
-            self.precollect_event("EastHollow.BeetleDefeated")
-            self.precollect_event("WillowsEnd.MinibossHeart")
+            self.precollect_event("Marsh.HowlDefeated")  # TODO Not exact, make the entrance free
+            self.precollect_event("Hollow.HornbugDefeated")
 
         if options.better_wellspring:
             self.precollect_event("InnerWellspring.TopDoorOpen")
         if options.no_ks:
-            for event in ("MarshSpawn.KeystoneDoor",
-                          "HowlsDen.KeystoneDoor",
-                          "MarshPastOpher.EyestoneDoor",
-                          "MidnightBurrows.KeystoneDoor",
-                          "WoodsEntry.KeystoneDoor",
-                          "WoodsMain.KeystoneDoor",
-                          "LowerReach.KeystoneDoor",
-                          "UpperReach.KeystoneDoor",
-                          "UpperDepths.EntryKeystoneDoor",
-                          "UpperDepths.CentralKeystoneDoor",
-                          "UpperPools.KeystoneDoor",
-                          "UpperWastes.KeystoneDoor"):
+            for event in ("Wastes.KeystoneDoor",
+                          "Marsh.Howl.KeystoneDoor",
+                          "Marsh.Den.KeystoneDoor",
+                          "Depths.FirstKeystoneDoor",
+                          "Depths.SecondKeystoneDoor",
+                          "Pools.KeystoneDoor",
+                          "Reach.Trial.KeystoneDoor",
+                          "Reach.TopKeystoneDoor",
+                          "Burrows.KeystoneDoor",
+                          "Woods.FirstKeystoneDoor",
+                          "Woods.KuKeystoneDoor",
+                          "Marsh.EyestoneDoor",):
                 self.precollect_event(event)
-        if options.open_mode:
+        if options.open_mode:  # TODO Remove ? Not in v5 ?
             for event in ("HowlsDen.BoneBarrier",
                           "MarshSpawn.ToOpherBarrier",
                           "MarshSpawn.TokkBarrier",
@@ -822,36 +826,32 @@ class WotWWorld(World):
                           "UpperPools.UpperWaterDrained",
                           "UpperPools.ButtonDoorAboveTree",):
                 self.precollect_event(event)
-        if options.no_rain:
-            for event in ("HowlsDen.UpperLoopExitBarrier",
-                          "HowlsDen.UpperLoopEntranceBarrier",
-                          "HowlsDen.RainLifted",):
-                self.precollect_event(event)
-            if not options.better_spawn:
-                self.precollect_event("MarshSpawn.HowlBurnt")
+        if options.no_storm:  # TODO Rename in options
+            self.precollect_event("Marsh.StormLifted")
         if options.glades_done:
-            for event in ("TuleyShop.LastTreeBranchRejected",
-                          "TuleyShop.SelaFlowers",
-                          "TuleyShop.StickyGrass",
-                          "TuleyShop.Lightcatchers",
-                          "TuleyShop.BlueMoon",
-                          "TuleyShop.SpringPlants",
-                          "TuleyShop.LastTree"):
+            for event in ("Glades.Plants.BlueMoon",
+                          "Glades.Plants.StickyGrass",
+                          "Glades.Plants.SpringPlants",
+                          "Glades.Plants.Lightcatchers",
+                          "Glades.Plants.SelaFlowers",
+                          "Glades.Plants.LastTree",
+                          "Glades.TreeKeeper.BranchRejected",):
                 self.precollect_event(event)
             # These locations and events are inaccessible without Ore
-            for event in ("GladesTown.RebuildTheGlades",
-                          "GladesTown.BuildHuts",
-                          "GladesTown.RoofsOverHeads",
-                          "GladesTown.OnwardsAndUpwards",
-                          "GladesTown.ClearThorns",
-                          "GladesTown.CaveEntrance"):
+            for event in ("Glades.Buildings.DwellingRepairs",
+                          "Glades.Buildings.RoofsOverHeads",
+                          "Glades.Buildings.OnwardsAndUpwards",
+                          "Glades.Buildings.ThornySituation",
+                          "Glades.Buildings.ClearTheCaveEntrance",
+                          "Glades.RebuildGlades.Completed",
+                          "Glades.RegrowGlades.Completed",):
                 self.connect_to_menu(event)
 
         if options.quests == Quests.option_none:  # Open locations locked behind NPCs
             # Connecting the other quests is not necessary, as their event don't appear in logic for non-quest locations
-            for quest in ("WoodsEntry.LastTreeBranch",
-                          "WoodsEntry.DollQI",
-                          "GladesTown.FamilyReunionKey"):
+            for quest in ("Woods.TreeKeeper.Branch",
+                          "Woods.FamilyReunion.Doll",
+                          "Glades.FamilyReunion.Key"):
                 self.connect_to_menu(quest + ".quest")
         if options.unpopular:
             self.precollect_event("Unpopular")
@@ -983,30 +983,31 @@ class WotWWorld(World):
         options = self.options
         logic_difficulty: list[str] = ["Moki", "Gorlek", "Kii", "Unsafe"]
         icons_paths: dict[str, str] = {}
-        shops: list[str] = ["TwillenShop.Overcharge",
-                            "TwillenShop.TripleJump",
-                            "TwillenShop.Wingclip",
-                            "TwillenShop.Swap",
-                            "TwillenShop.LightHarvest",
-                            "TwillenShop.Vitality",
-                            "TwillenShop.Energy",
-                            "TwillenShop.Finesse",
-                            "OpherShop.WaterBreath",
-                            "OpherShop.Spike",
-                            "OpherShop.SpiritSmash",
-                            "OpherShop.Teleport",
-                            "OpherShop.SpiritStar",
-                            "OpherShop.Blaze",
-                            "OpherShop.Sentry",
-                            "OpherShop.ExplodingSpike",
-                            "OpherShop.ShockSmash",
-                            "OpherShop.StaticStar",
-                            "OpherShop.ChargeBlaze",
-                            "OpherShop.RapidSentry",
-                            "LupoShop.ShardMapIcon"
-                            ]
+        shops: list[str] = [
+            "Shop.Twillen.Slot1",
+            "Shop.Twillen.Slot2",
+            "Shop.Twillen.Slot3",
+            "Shop.Twillen.Slot4",
+            "Shop.Twillen.Slot5",
+            "Shop.Twillen.Slot6",
+            "Shop.Twillen.Slot7",
+            "Shop.Twillen.Slot8",
+            "Shop.Opher.Slot1",
+            "Shop.Opher.Slot2",
+            "Shop.Opher.Slot3",
+            "Shop.Opher.Slot4",
+            "Shop.Opher.Slot5",
+            "Shop.Opher.Slot6",
+            "Shop.Opher.Slot7",
+            "Shop.Opher.Slot8",
+            "Shop.Opher.Slot9",
+            "Shop.Opher.Slot10",
+            "Shop.Opher.Slot11",
+            "Shop.Opher.Slot12",
+            "Shop.Lupo.Slot3",
+        ]
         if not options.zone_hints:
-            shops += ["LupoShop.HCMapIcon", "LupoShop.ECMapIcon",]
+            shops += ["Shop.Lupo.Slot1", "Shop.Lupo.Slot2",]
         for loc in shops:
             item = self.get_location(loc).item
             icon_path = get_item_iconpath(self, item, bool(options.shop_keywords))
@@ -1033,6 +1034,7 @@ class WotWWorld(World):
             if len(self.multiworld.player_name) <= 1:
                 spawn_items_amount += 2
 
+# TODO Glitches excluded to add here and in UT
         slot_data: dict[str, Any] = {
             "difficulty": logic_difficulty[options.difficulty.value],
             "glitches": bool(options.glitches.value),
@@ -1068,7 +1070,7 @@ class WotWWorld(World):
             "glades_done": bool(options.glades_done),
             "shop_icons": icons_paths,
             "bonus": bool(options.extra_bonus or options.skill_upgrade),
-            "door_rando": bool(options.entrance_rando != RandomizeEntrances.option_disabled),
+            "entr_rando": bool(options.entrance_rando != RandomizeEntrances.option_disabled),
             "door_connections": self.er_door_ids,
             "decoupled": bool(options.entrance_rando == RandomizeEntrances.option_decoupled),
             "relic_locs": self.relic_placements,

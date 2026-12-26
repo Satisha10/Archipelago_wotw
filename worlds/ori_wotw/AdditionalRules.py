@@ -19,7 +19,6 @@ def combat_rules(world: WotWWorld):
     diff = options.difficulty
 
     if diff == LogicDifficulty.option_moki:
-        world.connect_to_menu("DepthsLight", rule=lambda s: s.has_any(("UpperDepths.ForestsEyes", "Flash"), player))
         world.connect_to_menu("Combat.Ranged",
                               rule=lambda s: s.has_any(("Bow", "Spear"), player))
         world.connect_to_menu("Combat.Aerial",
@@ -30,12 +29,7 @@ def combat_rules(world: WotWWorld):
                               rule=lambda s: s.has_any(("Hammer", "Launch", "Grenade", "Spear"), player))
         world.connect_to_menu("Combat.Bat", rule=lambda s: s.has("Bash", player))
         world.connect_to_menu("Combat.Sand", rule=lambda s: s.has("Burrow", player))
-        world.connect_to_menu("BreakCrystal",
-                              rule=lambda s: s.has_any(("Sword", "Hammer", "Bow"), player))
-
     elif diff == LogicDifficulty.option_gorlek:  # Gorlek
-        world.connect_to_menu("DepthsLight",
-                              rule=lambda s: s.has_any(("UpperDepths.ForestsEyes", "Flash", "Bow"), player))
         world.connect_to_menu("Combat.Ranged",
                               rule=lambda s: s.has_any(("Grenade", "Bow", "Shuriken", "Sentry", "Spear"), player))
         world.connect_to_menu("Combat.Aerial",
@@ -46,12 +40,8 @@ def combat_rules(world: WotWWorld):
                               rule=lambda s: s.has_any(("Hammer", "Launch", "Grenade", "Spear"), player))
         world.connect_to_menu("Combat.Bat", rule=lambda s: s.has("Bash", player))
         world.connect_to_menu("Combat.Sand", rule=lambda s: s.has("Burrow", player))
-        world.connect_to_menu("BreakCrystal",
-                              rule=lambda s: s.has_any(("Sword", "Hammer", "Bow", "Shuriken", "Grenade"), player))
 
     elif diff == LogicDifficulty.option_kii:  # Kii
-        world.connect_to_menu("DepthsLight",
-                              rule=lambda s: s.has_any(("UpperDepths.ForestsEyes", "Flash", "Bow"), player))
         world.connect_to_menu("Combat.Ranged",
                               rule=lambda s: s.has_any(("Grenade", "Bow", "Shuriken", "Sentry", "Spear"), player))
         world.connect_to_menu("Combat.Aerial", rule=lambda s: True)
@@ -61,12 +51,8 @@ def combat_rules(world: WotWWorld):
                               rule=lambda s: s.has_any(("Hammer", "Launch", "Grenade", "Spear"), player))
         world.connect_to_menu("Combat.Bat", rule=lambda s: True)
         world.connect_to_menu("Combat.Sand", rule=lambda s: s.has("Burrow", player))
-        world.connect_to_menu("BreakCrystal",
-                              rule=lambda s: s.has_any(("Sword", "Hammer", "Bow", "Shuriken", "Grenade"), player))
 
     else:  # diff == LogicDifficulty.option_unsafe
-        world.connect_to_menu("DepthsLight",
-                              rule=lambda s: s.has_any(("UpperDepths.ForestsEyes", "Flash", "Bow"), player))
         world.connect_to_menu("Combat.Ranged",
                               rule=lambda s:
                               s.has_any(("Grenade", "Bow", "Shuriken", "Sentry", "Spear", "Blaze", "Flash"), player))
@@ -77,11 +63,8 @@ def combat_rules(world: WotWWorld):
                               rule=lambda s: s.has_any(("Hammer", "Launch", "Grenade", "Spear"), player))
         world.connect_to_menu("Combat.Bat", rule=lambda s: True)
         world.connect_to_menu("Combat.Sand", rule=lambda s: s.has("Burrow", player))
-        world.connect_to_menu("BreakCrystal",
-                              rule=lambda s: s.has_any(("Sword", "Hammer", "Bow", "Shuriken", "Grenade", "Spear"),
-                                                       player))
 
-
+# TODO
 def unreachable_rules(world: WotWWorld):
     """Rules to handle unreachable events."""
     player = world.player
@@ -141,9 +124,6 @@ def ut_combat_rules(world: WotWWorld, one_level: bool, max_logic: bool):
 
     # Gorlek
     if diff == LogicDifficulty.option_moki and one_level and not max_logic:
-        world.connect_to_menu("DepthsLight",
-                              rule=lambda s: s.has("UTGlitch", player) and s.has_any(
-                                  ("UpperDepths.ForestsEyes", "Flash", "Bow"), player))
         world.connect_to_menu("Combat.Ranged",
                               rule=lambda s: s.has("UTGlitch", player) and s.has_any(
                                   ("Grenade", "Bow", "Shuriken", "Sentry", "Spear"), player))
@@ -158,15 +138,9 @@ def ut_combat_rules(world: WotWWorld, one_level: bool, max_logic: bool):
                                   ("Hammer", "Launch", "Grenade", "Spear"), player))
         world.connect_to_menu("Combat.Bat", rule=lambda s: s.has("UTGlitch", player) and s.has("Bash", player))
         world.connect_to_menu("Combat.Sand", rule=lambda s: s.has("UTGlitch", player) and s.has("Burrow", player))
-        world.connect_to_menu("BreakCrystal",
-                              rule=lambda s: s.has("UTGlitch", player) and s.has_any(
-                                  ("Sword", "Hammer", "Bow", "Shuriken", "Grenade"), player))
 
     # Kii
     if diff == LogicDifficulty.option_gorlek and one_level and not max_logic:
-        world.connect_to_menu("DepthsLight",
-                              rule=lambda s: s.has("UTGlitch", player) and s.has_any(
-                                  ("UpperDepths.ForestsEyes", "Flash", "Bow"), player))
         world.connect_to_menu("Combat.Ranged",
                               rule=lambda s: s.has("UTGlitch", player) and s.has_any(
                                   ("Grenade", "Bow", "Shuriken", "Sentry", "Spear"), player))
@@ -179,15 +153,9 @@ def ut_combat_rules(world: WotWWorld, one_level: bool, max_logic: bool):
                                   ("Hammer", "Launch", "Grenade", "Spear"), player))
         world.connect_to_menu("Combat.Bat", rule=lambda s: s.has("UTGlitch", player))
         world.connect_to_menu("Combat.Sand", rule=lambda s: s.has("UTGlitch", player) and s.has("Burrow", player))
-        world.connect_to_menu("BreakCrystal",
-                              rule=lambda s: s.has("UTGlitch", player) and s.has_any(
-                                  ("Sword", "Hammer", "Bow", "Shuriken", "Grenade"), player))
 
     # Unsafe
     if diff == LogicDifficulty.option_kii and one_level or diff != LogicDifficulty.option_unsafe and max_logic:
-        world.connect_to_menu("DepthsLight",
-                              rule=lambda s: s.has("UTGlitch", player) and s.has_any(
-                                  ("UpperDepths.ForestsEyes", "Flash", "Bow"), player))
         world.connect_to_menu("Combat.Ranged",
                               rule=lambda s:
                               s.has_any(("Grenade", "Bow", "Shuriken", "Sentry", "Spear", "Blaze", "Flash"), player))
@@ -200,6 +168,3 @@ def ut_combat_rules(world: WotWWorld, one_level: bool, max_logic: bool):
                                   ("Hammer", "Launch", "Grenade", "Spear"), player))
         world.connect_to_menu("Combat.Bat", rule=lambda s: s.has("UTGlitch", player))
         world.connect_to_menu("Combat.Sand", rule=lambda s: s.has("UTGlitch", player) and s.has("Burrow", player))
-        world.connect_to_menu("BreakCrystal",
-                              rule=lambda s: s.has("UTGlitch", player) and s.has_any(
-                                  ("Sword", "Hammer", "Bow", "Shuriken", "Grenade", "Spear"), player))

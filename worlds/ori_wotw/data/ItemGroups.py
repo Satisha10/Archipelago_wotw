@@ -23,7 +23,7 @@ item_groups: dict[str, set[str]] = {
         "Blaze",
     },
     "Collectibles": {
-        "Health Fragment",
+        "Life Fragment",
         "Energy Fragment",
         "Keystone",
         "Gorlek Ore",
@@ -100,7 +100,7 @@ item_groups: dict[str, set[str]] = {
         "Rapid Sentry",
     },
     "Bonus": {
-        "Health Regeneration",
+        "Life Regeneration",
         "Energy Regeneration",
         "Extra Double Jump",
         "Extra Air Dash",
@@ -148,7 +148,9 @@ item_groups: dict[str, set[str]] = {
     "Spirit Spear": {"Spear"},
     "Light Burst": {"Grenade"},
     "Swim Dash": {"Water Dash"},
-    "Health": {"Health Fragment"},
+    "Life": {"Life Fragment"},
+    "Health": {"Life Fragment"},
+    "Health Fragment": {"Life Fragment"},
     "Energy": {"Energy Fragment"},
     "Ore": {"Gorlek Ore"},
     "Key": {"Keystone"},

@@ -18,12 +18,12 @@ from .Options import LogicDifficulty
 
 class WotWLogic(LogicMixin):
     """
-    Class to store the max health/energy, refill values and defeatable enemies.
+    Class to store the max life/energy, refill values and defeatable enemies.
 
     All methods and variables should start with `wotw_`.
     """
-    wotw_max_resources: dict[int, tuple[int, float]]  # Max health and energy
-    wotw_refill_amount: dict[int, tuple[int, float]]  # Refill amounts for health and energy
+    wotw_max_resources: dict[int, tuple[int, float]]  # Max life and energy
+    wotw_refill_amount: dict[int, tuple[int, float]]  # Refill amounts for life and energy
     wotw_enemies: dict[int, dict[str, float]]  # Energy cost to defeat each enemy
     wotw_resource_stale: dict[int, bool]  # Indicate if resource and refills have to be recomputed
     wotw_enemies_stale_collect: dict[int, bool]  # Indicate if combat has to be recomputed from collect
@@ -125,10 +125,15 @@ enemy_data: dict[str, tuple[int, list[str]]] = {  # For each enemy: HP and comba
 
 
 def get_max(state: CollectionState, player: int) -> tuple[int, float]:
-    """Return the current max health and energy."""
-    wisps = state.count_from_list(("EastHollow.ForestsVoice", "LowerReach.ForestsMemory", "UpperDepths.ForestsEyes",
-                                  "WestPools.ForestsStrength", "WindtornRuins.Seir"), player)
-    return (30 + state.count("Health Fragment", player)*5 + 10*wisps,
+    """Return the current max life and energy."""
+    wisps = state.count_from_list((
+        "Hollow.Kwolok.Met",
+        "Reach.HighestReach.Completed",
+        "Depths.BreakingMould.Completed",
+        "Pools.LostParadise.Completed",
+        "World.SeirSkill",
+    ), player)
+    return (30 + state.count("Life Fragment", player)*5 + 10*wisps,
             3 + state.count("Energy Fragment", player)*0.5 + wisps)
 
 
@@ -157,8 +162,8 @@ def get_enemy_cost(enemy: str, state: CollectionState, world: WotWWorld) -> floa
     return cost
 
 
-def has_enough_max_health(state: CollectionState, player: int, options: WotWOptions, value: int) -> bool:
-    """Check if the player has enough max health to solve the region requirement."""
+def has_enough_max_life(state: CollectionState, player: int, options: WotWOptions, value: int) -> bool:
+    """Check if the player has enough max life to solve the region requirement."""
     if state.wotw_resource_stale[player]:  # Update the resources and refill values if needed
         state.wotw_max_resources[player] = get_max(state, player)
         state.wotw_refill_amount[player] = get_refill(state, player)
@@ -195,26 +200,26 @@ def can_open_door(door_name: str, state: CollectionState, player: int, world: Wo
     required_ks: int
     spawn = world.spawn_area
     # Early game doors: 10 KS (or less if spawning nearby).
-    if door_name == "MarshSpawn.KeystoneDoor":
+    if door_name == "Marsh.Howl.KeystoneDoor":
         required_ks = 4 if spawn == "MarshSpawn" else 10
-    elif door_name == "HowlsDen.KeystoneDoor":
+    elif door_name == "Marsh.Den.KeystoneDoor":
         required_ks = 2 if spawn == "HowlsDen" else 10
-    elif door_name == "MarshPastOpher.EyestoneDoor":
+    elif door_name == "Marsh.EyestoneDoor":
         required_ks = 10
     # Midgame doors that lock access to some areas: 14 KS (or less if spawning nearby)
-    elif door_name == "WoodsEntry.KeystoneDoor":
+    elif door_name == "Woods.FirstKeystoneDoor":
         required_ks = 2 if spawn == "WoodsEntry" else 14
-    elif door_name == "WoodsMain.KeystoneDoor":
+    elif door_name == "Woods.KuKeystoneDoor":
         required_ks = 6 if spawn in ("WoodsEntry", "WoodsMain", "LowerWastes") else 14
-    elif door_name == "UpperDepths.EntryKeystoneDoor":
+    elif door_name == "Depths.FirstKeystoneDoor":
         required_ks = 2 if spawn == "UpperDepths" else 14
-    elif door_name == "UpperWastes.KeystoneDoor":
+    elif door_name == "Wastes.KeystoneDoor":
         required_ks = 2 if spawn in ("WindtornRuins", "UpperWastes", "LowerWastes") else 14
     # Midgame doors that are less critical, but usually required for completion: 22 KS
-    elif door_name in ("UpperReach.KeystoneDoor", "UpperPools.KeystoneDoor"):
+    elif door_name in ("Reach.TopKeystoneDoor", "Pools.KeystoneDoor"):
         required_ks = 22
     # Misc doors that are rarely used: 34 KS (which is enough to open every door)
-    elif door_name in ("MidnightBurrows.KeystoneDoor", "UpperDepths.CentralKeystoneDoor", "LowerReach.KeystoneDoor"):
+    elif door_name in ("Burrows.KeystoneDoor", "Depths.SecondKeystoneDoor", "Reach.Trial.KeystoneDoor"):
         required_ks = 34
     else:
         raise ValueError(f"Unknown keystone door: {door_name}.")
@@ -228,12 +233,12 @@ def has_enough_resources(requirements_all: list[tuple[str, Any]],
                          world: WotWWorld,
                          is_moki: bool) -> bool:
     """
-    Check if the player has enough energy/health to use the path.
+    Check if the player has enough energy/life to use the path.
 
     :param requirements_all: List of requirements, the tuples contain a key (str) and a data object.
-                             All of them must be satisfied from the same initial health/energy pool.
+                             All of them must be satisfied from the same initial life/energy pool.
     :param requirements_any: List of requirements, at least one must be valid.
-                             The health/energy pool is reset each time, from what remains after the all part.
+                             The life/energy pool is reset each time, from what remains after the all part.
     :param region: The starting region of the path.
     :param state: The CollectionState object.
     :param world: The World instance.
@@ -248,32 +253,32 @@ def has_enough_resources(requirements_all: list[tuple[str, Any]],
         state.wotw_resource_stale[player] = False
 
     max_h, max_e = state.wotw_max_resources[player]
-    health, energy = 10, 1.0  # Minimal values, can lead to softlocks in specific situations
+    life, energy = 10, 1.0  # Minimal values, can lead to softlocks in specific situations
     refill_e, refill_h, refill_type = refills[region]
 
     # Apply the refills
     if is_moki:  # Moki has no damage boost and barely requires energy, so this is fine.
-        health, energy = max_h, max_e
+        life, energy = max_h, max_e
     else:
         if refill_type == 2 and state.has("F." + region, player):  # Full refill
-            health, energy = max_h, max_e
+            life, energy = max_h, max_e
         else:
             if refill_type == 1 and state.has("C." + region, player):  # Checkpoint
-                health, energy = state.wotw_refill_amount[player]
-            if refill_h != 0 and state.has("H." + region, player):  # Health plant
-                health += refill_h*10
+                life, energy = state.wotw_refill_amount[player]
+            if refill_h != 0 and state.has("H." + region, player):  # Life plant
+                life += refill_h*10
             if refill_e != 0 and state.has("E." + region, player):  # Energy crystal
                 energy += refill_e
-        health, energy = min(max_h, health), min(max_e, energy)  # Make sure that it does not go over the maximum
+        life, energy = min(max_h, life), min(max_e, energy)  # Make sure that it does not go over the maximum
 
     energy_cost: float
     # Compute the requirements
     for i, (req_type, data) in enumerate(requirements_all + requirements_any):
         if req_type == "db":  # Damage boost
             cast(int, data)
-            health, energy_cost = compute_dboost(data, health, max_h, state, player, bool(options.hard_mode))
-            # Remark: the health is not reset in the `any` part, but it is fine since there is at most one damage boost
-            # in requirements_any, and health does not affect the other types of requirements.
+            life, energy_cost = compute_dboost(data, life, max_h, state, player, bool(options.hard_mode))
+            # Remark: the life is not reset in the `any` part, but it is fine since there is at most one damage boost
+            # in requirements_any, and life does not affect the other types of requirements.
         elif req_type == "combat":
             cast(str, data)
             energy_cost = compute_combat(data, state, world)
@@ -295,23 +300,23 @@ def has_enough_resources(requirements_all: list[tuple[str, Any]],
 
 
 def compute_dboost(damage: int,
-                   health: int,
-                   max_health:int,
+                   life: int,
+                   max_life:int,
                    state: CollectionState,
                    player: int,
                    is_hard: bool) -> tuple[int, float]:
-    """Return the new health and the energy cost after the damage boost."""
+    """Return the new life and the energy cost after the damage boost."""
     n_regen = 0.0  # Number of Regenerate used, i.e. the energy cost
     if is_hard:  # Hard difficulty doubles the damage taken
         damage *= 2
-    health -= damage
-    if health <= 0:  # Not enough health, Regenerate must be used beforehand
-        if state.has("Regenerate", player) and damage < max_health:
-            n_regen = ceil((-health + 1) / 30)  # Amount of regenerate needed
-            health = health + 30 * n_regen
+    life -= damage
+    if life <= 0:  # Not enough life, Regenerate must be used beforehand
+        if state.has("Regenerate", player) and damage < max_life:
+            n_regen = ceil((-life + 1) / 30)  # Amount of regenerate needed
+            life = life + 30 * n_regen
         else:
             n_regen = IMPOSSIBLE_COST
-    return health, n_regen
+    return life, n_regen
 
 
 def compute_combat(defeat_enemy: str,
