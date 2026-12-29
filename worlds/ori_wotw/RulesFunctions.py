@@ -254,7 +254,7 @@ def has_enough_resources(requirements_all: list[tuple[str, Any]],
 
     max_h, max_e = state.wotw_max_resources[player]
     life, energy = 10, 1.0  # Minimal values, can lead to softlocks in specific situations
-    refill_e, refill_h, refill_type = refills[region]
+    refill_e, refill_h, refill_type = refills.get(region, (0, 0, 0))
 
     # Apply the refills
     if is_moki:  # Moki has no damage boost and barely requires energy, so this is fine.

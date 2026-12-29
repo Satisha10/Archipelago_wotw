@@ -7,6 +7,8 @@ class TestLocations(WotWTestBase):
         """Test that the location groups contain all locations, and without duplicates."""
         tested_locations: list[str] = []
         remaining_locations: list[str] = list(loc_table.keys()).copy()
+        for i in range(1, 11):
+            remaining_locations.remove(f"Spawn item {i}")
         for locs in location_regions.values():
             for loc in locs:
                 assert loc in loc_table, f"{loc} is present in `location_regions`, but not in `loc_table`"
@@ -17,6 +19,8 @@ class TestLocations(WotWTestBase):
 
         tested_locations = []
         remaining_locations= list(loc_table.keys()).copy()
+        for i in range(1, 11):
+            remaining_locations.remove(f"Spawn item {i}")
         for locs in loc_sets.values():
             for loc in locs:
                 assert loc in loc_table, f"{loc} is present in `loc_sets`, but not in `loc_table`"

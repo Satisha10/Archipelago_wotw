@@ -299,7 +299,7 @@ class BetterWellspring(Toggle):
     display_name = "Better Wellspring"
 
 
-class NoRain(Toggle):
+class NoStorm(Toggle):
     """Remove the rain in Marsh, and remove Howl."""
     display_name = "No Rain"
 
@@ -445,7 +445,7 @@ option_groups = [
     OptionGroup("World Changes", [
         BetterSpawn,
         BetterWellspring,
-        NoRain,
+        NoStorm,
         NoCombat,
         NoTrials,
         NoWillowHearts,
@@ -495,7 +495,7 @@ class WotWOptions(PerGameCommonOptions):
     skill_upgrade: SkillUpgrades
     better_spawn: BetterSpawn  # World Changes
     better_wellspring: BetterWellspring
-    no_rain: NoRain
+    no_storm: NoStorm
     no_combat: NoCombat
     no_trials: NoTrials
     no_hearts: NoWillowHearts

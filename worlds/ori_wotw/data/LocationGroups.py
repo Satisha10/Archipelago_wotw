@@ -42,6 +42,7 @@ loc_sets: dict[str, list[str]] = {
         "Pools.Seed",
         "Pools.Wisp",
         "Reach.Seed",
+        "Reach.Wisp",
         "Ruins.Wisp",
         "Wastes.Seed",
     ],

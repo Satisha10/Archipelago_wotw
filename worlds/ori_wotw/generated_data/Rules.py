@@ -14622,10 +14622,10 @@ def create_rules(w: WotWWorld):
         ("TuleyShop -> Glades.RegrowGlades.Completed", "moki", set(), lambda s: s.has_all(("Glades.Plants.SelaFlowers", "Glades.Plants.StickyGrass", "Glades.Plants.Lightcatchers", "Glades.Plants.BlueMoon", "Glades.Plants.SpringPlants", "Glades.Plants.LastTree"), p)),
     ]
 
-    max_diff = o.difficulty.value()
-    excluded_tags = o.excluded_glitches.value()
-    glitches = o.glitches.value()
+    max_diff = o.difficulty.value
+    excluded_tags = o.excluded_glitches.value
+    glitches = o.glitches.value
 
-    for rule in rule_data:
+    for rule in rules_data:
         if is_rule_needed(rule, max_diff, excluded_tags, glitches):
             add_rule(w.get_entrance(rule[0]), rule[3], "or")

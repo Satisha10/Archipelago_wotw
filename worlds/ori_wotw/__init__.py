@@ -154,7 +154,7 @@ class WotWWorld(World):
         options = self.options
         # Options checking
         if options.open_mode:
-            options.no_rain.value = True
+            options.no_storm.value = True
             
         if not options.tp:
             if (options.spawn.value in (
@@ -318,7 +318,7 @@ class WotWWorld(World):
             self.options.zone_hints.value = slot_data["zone_hints"]
             self.options.better_spawn.value = slot_data["better_spawn"]
             self.options.better_wellspring.value = slot_data["better_wellspring"]
-            self.options.no_rain.value = slot_data["no_rain"]
+            self.options.no_storm.value = slot_data["no_rain"]
             if slot_data["skip_boss"]:
                 combat.add("bosses")
             if slot_data["skip_demi_boss"]:
@@ -826,7 +826,7 @@ class WotWWorld(World):
                           "UpperPools.UpperWaterDrained",
                           "UpperPools.ButtonDoorAboveTree",):
                 self.precollect_event(event)
-        if options.no_storm:  # TODO Rename in options
+        if options.no_storm:
             self.precollect_event("Marsh.StormLifted")
         if options.glades_done:
             for event in ("Glades.Plants.BlueMoon",
@@ -1056,7 +1056,7 @@ class WotWWorld(World):
             "knowledge_hints": bool(options.knowledge_hints.value),
             "better_spawn": bool(options.better_spawn.value),
             "better_wellspring": bool(options.better_wellspring.value),
-            "no_rain": bool(options.no_rain.value),
+            "no_rain": bool(options.no_storm.value),
             "skip_boss": bool("everything" in options.no_combat or "bosses" in options.no_combat),
             "skip_demi_boss": bool("everything" in options.no_combat or "demi bosses" in options.no_combat),
             "skip_shrine": bool("everything" in options.no_combat or "shrines" in options.no_combat),

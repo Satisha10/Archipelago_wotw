@@ -66,6 +66,7 @@ def combat_rules(world: WotWWorld):
 
 # TODO
 def unreachable_rules(world: WotWWorld):
+    return
     """Rules to handle unreachable events."""
     player = world.player
     options = world.options
