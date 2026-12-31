@@ -87,7 +87,7 @@ item_table = {  # The tuple contains the amount, the classification, the ID
     "Static Shuriken": (1, IC.useful, 3363015452797464),
     "Charge Blaze": (1, IC.useful, 3363015452848586),
     "Rapid Sentry": (1, IC.useful, 3363015452844064),
-    "Health Regeneration": (3, IC.useful, 3363023817539614),
+    "Life Regeneration": (3, IC.useful, 3363023817539614),
     "Energy Regeneration": (3, IC.useful, 3363023817539615),
     "Extra Double Jump": (1, IC.useful, 3363023817539619),
     "Extra Air Dash": (1, IC.useful, 3363023817539620),
@@ -129,7 +129,7 @@ item_table = {  # The tuple contains the amount, the classification, the ID
     "Gorlek Ore": (40, IC.progression_deprioritized_skip_balancing, 3363019522441216),
     "Keystone": (40, IC.progression_deprioritized_skip_balancing, 3363019522506752),
     "Shard Slot": (5, IC.useful, 3363019522572288),
-    "Health Fragment": (24, IC.progression_deprioritized_skip_balancing, 3363019522637824),
+    "Life Fragment": (24, IC.progression_deprioritized_skip_balancing, 3363019522637824),
     "Energy Fragment": (24, IC.progression_deprioritized_skip_balancing, 3363019522703360),
     "Nothing": (0, IC.filler, 3363019522310144),
     "Relic": (0, IC.progression, 3363019522768896)

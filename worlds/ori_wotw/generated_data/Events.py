@@ -6,6 +6,7 @@ Generated with `extract_rules.py`.
 """
 
 event_table: list[str] = [
+    "BreakCrystal",
     "Burrows.DenShortcutWall",
     "Burrows.IntoBurrows.TabletCollected",
     "Burrows.KeystoneDoor",
