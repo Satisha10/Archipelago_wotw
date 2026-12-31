@@ -64,52 +64,45 @@ def combat_rules(world: WotWWorld):
         world.connect_to_menu("Combat.Bat", rule=lambda s: True)
         world.connect_to_menu("Combat.Sand", rule=lambda s: s.has("Burrow", player))
 
-# TODO
+
 def unreachable_rules(world: WotWWorld):
-    return
     """Rules to handle unreachable events."""
     player = world.player
     options = world.options
     diff = options.difficulty
     unreach: list[str]
     if diff == LogicDifficulty.option_moki:
-        unreach = ["WestHollow.AboveJumppad -> WestHollow.LowerTongueRetracted",
-                   "OuterWellspring.EntranceDoor -> OuterWellspring.FallingWheel",
-                   "UpperWastes.OutsideRuins -> UpperWastes.WormEscapeEnd",
-                   "MarshSpawn.PoolsBurrowsSignpost -> E.MarshSpawn.PoolsBurrowsSignpost",
-                   "OuterWellspring.EntranceDoor -> H.OuterWellspring.EntranceDoor",
-                   "OuterWellspring.EntranceDoor -> E.OuterWellspring.EntranceDoor",
-                   "WoodsMain.TrialStart -> C.WoodsMain.TrialStart",
-                   "WoodsMain.AbovePit -> E.WoodsMain.AbovePit",
-                   "UpperReach.TreeRoom -> C.UpperReach.TreeRoom",
-                   "UpperDepths.FirstKSRoom -> C.UpperDepths.FirstKSRoom",
-                   "UpperDepths.FirstKSRoom -> E.UpperDepths.FirstKSRoom",
-                   "UpperDepths.Central -> E.UpperDepths.Central",
-                   "LowerDepths.West -> H.LowerDepths.West",
-                   "LowerDepths.West -> E.LowerDepths.West",
-                   "UpperWastes.MissilePuzzleMiddle -> C.UpperWastes.MissilePuzzleMiddle",
-                   "WillowsEnd.Upper -> E.WillowsEnd.Upper"]
-    elif diff == LogicDifficulty.option_gorlek:
-        unreach = ["OuterWellspring.EntranceDoor -> OuterWellspring.FallingWheel",
-                   "UpperWastes.OutsideRuins -> UpperWastes.WormEscapeEnd",
-                   "MarshSpawn.PoolsBurrowsSignpost -> E.MarshSpawn.PoolsBurrowsSignpost",
-                   "OuterWellspring.EntranceDoor -> E.OuterWellspring.EntranceDoor",
-                   "WoodsMain.TrialStart -> C.WoodsMain.TrialStart",
-                   "WoodsMain.AbovePit -> E.WoodsMain.AbovePit",
-                   "UpperReach.TreeRoom -> C.UpperReach.TreeRoom",
-                   "UpperDepths.FirstKSRoom -> C.UpperDepths.FirstKSRoom",
-                   "UpperDepths.FirstKSRoom -> E.UpperDepths.FirstKSRoom",
-                   "UpperDepths.Central -> E.UpperDepths.Central"]
-    elif diff == LogicDifficulty.option_kii:
-        unreach = ["OuterWellspring.EntranceDoor -> OuterWellspring.FallingWheel",
-                   "UpperWastes.OutsideRuins -> UpperWastes.WormEscapeEnd",
-                   "OuterWellspring.EntranceDoor -> E.OuterWellspring.EntranceDoor",
-                   "WoodsMain.TrialStart -> C.WoodsMain.TrialStart",
-                   "WoodsMain.AbovePit -> E.WoodsMain.AbovePit",
-                   "UpperReach.TreeRoom -> C.UpperReach.TreeRoom",
-                   "UpperDepths.FirstKSRoom -> C.UpperDepths.FirstKSRoom",
-                   "UpperDepths.FirstKSRoom -> E.UpperDepths.FirstKSRoom",
-                   "UpperDepths.Central -> E.UpperDepths.Central"]
+        unreach = [
+            "UpperWastes.OutsideRuins -> UpperWastes.WormEscapeEnd",
+            "OuterWellspring.EntranceDoor -> Wellspring.OutsideLeft.FallingWheel",
+            "WestHollow.AboveJumppad -> WestHollow.LowerTongueRetracted",
+            "UpperDepths.FirstKSRoom -> C.UpperDepths.FirstKSRoom",
+            "UpperDepths.FirstKSRoom -> E.UpperDepths.FirstKSRoom",
+            "UpperReach.TreeRoom -> C.UpperReach.TreeRoom",
+            "UpperWastes.MissilePuzzleMiddle -> C.UpperWastes.MissilePuzzleMiddle",
+            "UpperWastes.MissilePuzzleMiddle -> E.UpperWastes.MissilePuzzleMiddle",
+            "WoodsMain.TrialStart -> C.WoodsMain.TrialStart",
+            "LowerDepths.West -> E.LowerDepths.West",
+            "LowerDepths.West -> L.LowerDepths.West",
+            "OuterWellspring.EntranceDoor -> E.OuterWellspring.EntranceDoor",
+            "OuterWellspring.EntranceDoor -> L.OuterWellspring.EntranceDoor",
+            "UpperDepths.Central -> E.UpperDepths.Central",
+            "WillowsEnd.Upper -> E.WillowsEnd.Upper",
+            "WoodsMain.AbovePit -> E.WoodsMain.AbovePit",
+        ]
+    elif diff in (LogicDifficulty.option_gorlek, LogicDifficulty.option_kii):
+        unreach = [
+            "UpperWastes.OutsideRuins -> UpperWastes.WormEscapeEnd",
+            "OuterWellspring.EntranceDoor -> Wellspring.OutsideLeft.FallingWheel",
+            "UpperDepths.FirstKSRoom -> C.UpperDepths.FirstKSRoom",
+            "UpperDepths.FirstKSRoom -> E.UpperDepths.FirstKSRoom",
+            "UpperReach.TreeRoom -> C.UpperReach.TreeRoom",
+            "UpperWastes.MissilePuzzleMiddle -> E.UpperWastes.MissilePuzzleMiddle",
+            "WoodsMain.TrialStart -> C.WoodsMain.TrialStart",
+            "OuterWellspring.EntranceDoor -> E.OuterWellspring.EntranceDoor",
+            "UpperDepths.Central -> E.UpperDepths.Central",
+            "WoodsMain.AbovePit -> E.WoodsMain.AbovePit",
+        ]
     else:  # diff == LogicDifficulty.option_unsafe
         unreach = []
 
