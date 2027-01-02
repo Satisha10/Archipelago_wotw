@@ -714,10 +714,11 @@ class WotWWorld(World):
                 self.multiworld.register_indirect_condition(self.get_region(tree), victory_conn)
 
         if "wisps" in options.goal:
-            add_rule(victory_conn, lambda s: s.has_all(("EastHollow.ForestsVoice", "LowerReach.ForestsMemory",
-                                                        "UpperDepths.ForestsEyes", "WestPools.ForestsStrength",
-                                                        "WindtornRuins.Seir"), player)
-                     )
+            wisps = ("Hollow.Wisp", "Reach.Wisp", "Depths.Wisp", "Pools.Wisp", "Ruins.Wisp")
+            for wisp in wisps:
+                add_rule(victory_conn, lambda s, wisp_name=wisp: s.can_reach_region(wisp_name, player))
+                # The entrance checks for regions, so we need to add an indirect condition
+                self.multiworld.register_indirect_condition(self.get_region(wisp), victory_conn)
 
         if "quests" in options.goal:
             quest_list: list[str] = loc_sets["ExtraQuests"].copy()
@@ -729,7 +730,11 @@ class WotWWorld(World):
                 quest_list += loc_sets["Rebuild"].copy()
             if not options.qol and options.quests != Quests.option_none:
                 quest_list += loc_sets["QOL"].copy()
-            add_rule(victory_conn, lambda s: s.has_all((quests for quests in quest_list), player))
+
+            for quest in quest_list:
+                add_rule(victory_conn, lambda s, quest_name=quest: s.can_reach_region(quest_name, player))
+                # The entrance checks for regions, so we need to add an indirect condition
+                self.multiworld.register_indirect_condition(self.get_region(quest), victory_conn)
 
         if "relics" in options.goal:
             add_rule(victory_conn, lambda s: s.count("Relic", player) >= options.relic_count.value)
