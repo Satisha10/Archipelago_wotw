@@ -764,11 +764,12 @@ class WotWWorld(World):
                      lambda s: s.has("Victory", player))
         if "everything" in options.no_combat or "shrines" in options.no_combat:
             for entrance in (
-                        "Marsh.Trial.CombatShrineCompleted",
-                        "Marsh.Den.CombatShrineCompleted",
-                        "Depths.CombatShrineCompleted",
-                        "Woods.CombatShrineCompleted",
-                        "Glades.CombatShrineCompleted",):
+                "MarshShrine -> Marsh.Trial.CombatShrineCompleted",
+                "DenShrine -> Marsh.Den.CombatShrineCompleted",
+                "DepthsShrine -> Depths.CombatShrineCompleted",
+                "WoodsShrine -> Woods.CombatShrineCompleted",
+                "GladesShrine -> Glades.CombatShrineCompleted",
+            ):
                 set_rule(self.get_entrance(entrance), lambda s: True)
         if "everything" in options.no_combat or "arenas" in options.no_combat:
             self.precollect_event("Marsh.TokkCave.LizardFight")
