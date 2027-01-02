@@ -16,6 +16,8 @@ from .generated_data.Refills import refills
 from .Options import LogicDifficulty
 
 
+# TODO Update refill amounts
+
 class WotWLogic(LogicMixin):
     """
     Class to store the max life/energy, refill values and defeatable enemies.
@@ -139,10 +141,10 @@ def get_max(state: CollectionState, player: int) -> tuple[int, float]:
 
 def get_refill(state: CollectionState, player: int) -> tuple[int, int]:
     """Return the refill values."""
-    max_h, max_e = state.wotw_max_resources[player]
-    refill_h = min((4 + floor(max_h/50/0.6685)) * 10, max_h)
+    max_l, max_e = state.wotw_max_resources[player]
+    refill_l = min((4 + floor(max_l/50/0.6685)) * 10, max_l)
     refill_e = floor(max_e/5+1)
-    return refill_h, refill_e
+    return refill_l, refill_e
 
 
 def get_enemy_cost(enemy: str, state: CollectionState, world: WotWWorld) -> float:
@@ -252,31 +254,35 @@ def has_enough_resources(requirements_all: list[tuple[str, Any]],
         state.wotw_refill_amount[player] = get_refill(state, player)
         state.wotw_resource_stale[player] = False
 
-    max_h, max_e = state.wotw_max_resources[player]
+    max_l, max_e = state.wotw_max_resources[player]
     life, energy = 10, 1.0  # Minimal values, can lead to softlocks in specific situations
-    refill_e, refill_h, refill_type = refills.get(region, (0, 0, 0))
+    refill_e, refill_l, refill_type = refills.get(region, (0, 0, 0))
 
     # Apply the refills
     if is_moki:  # Moki has no damage boost and barely requires energy, so this is fine.
-        life, energy = max_h, max_e
+        life, energy = max_l, max_e
     else:
         if refill_type == 2 and state.has("F." + region, player):  # Full refill
-            life, energy = max_h, max_e
+            life, energy = max_l, max_e
         else:
             if refill_type == 1 and state.has("C." + region, player):  # Checkpoint
                 life, energy = state.wotw_refill_amount[player]
-            if refill_h != 0 and state.has("H." + region, player):  # Life plant
-                life += refill_h*10
+            if refill_l != 0 and state.has("L." + region, player):  # Life plant
+                life += refill_l*10
             if refill_e != 0 and state.has("E." + region, player):  # Energy crystal
                 energy += refill_e
-        life, energy = min(max_h, life), min(max_e, energy)  # Make sure that it does not go over the maximum
+        life, energy = min(max_l, life), min(max_e, energy)  # Make sure that it does not go over the maximum
+
+    # This region has no checkpoint on the anchor and the fight requires a good amount of life.
+    if region == "MarshSpawn.BurrowFightArena":
+        life = max_l
 
     energy_cost: float
     # Compute the requirements
     for i, (req_type, data) in enumerate(requirements_all + requirements_any):
         if req_type == "db":  # Damage boost
             cast(int, data)
-            life, energy_cost = compute_dboost(data, life, max_h, state, player, bool(options.hard_mode))
+            life, energy_cost = compute_dboost(data, life, max_l, state, player, bool(options.hard_mode))
             # Remark: the life is not reset in the `any` part, but it is fine since there is at most one damage boost
             # in requirements_any, and life does not affect the other types of requirements.
         elif req_type == "combat":

@@ -10,6 +10,7 @@ quest_table: list[str] = [
     "Depths.HandToHand.Silk",
     "Depths.Seed",
     "Depths.Wisp",
+    "Glades.FamilyReunion.Key",
     "Glades.HandToHand.Canteen",
     "Glades.HandToHand.Lantern",
     "Glades.HandToHand.Pouch",

@@ -6724,7 +6724,7 @@ def create_rules(w: WotWWorld):
         ("WoodsEntry.Teleporter -> WoodsEntry.FamilyHut", "moki", set(), lambda s: True),
         ("WoodsEntry.FamilyHut (Door) -> WoodsEntry.FamilyHut", "moki", set(), lambda s: s.has("danger_WoodsEntry", p)),
         ("WoodsEntry.FamilyHut -> WoodsEntry.FamilyHutInside (Door)", "moki", set(), lambda s: s.has("Woods.MokiHut.Open", p)),
-        ("WoodsEntry.FamilyHut -> Woods.MokiHut.Open", "moki", set(), lambda s: s.has("Woods.MokiHut.CanOpen", p)),
+        ("WoodsEntry.FamilyHut -> Woods.MokiHut.Open", "moki", set(), lambda s: s.has("Glades.FamilyReunion.Key", p)),
         ("WoodsEntry.FamilyHut -> WoodsEntry.BellowHut", "moki", set(), lambda s: True),
         ("WoodsEntry.FamilyHut -> WoodsEntry.ShriekMeet", "moki", set(), lambda s: has_enough_resources([('combat', 'Balloon')], [], "WoodsEntry.FamilyHut", s, w, False)),
         ("WoodsEntry.FamilyHut -> WoodsEntry.ShriekMeet", "gorlek", set(), lambda s: True),

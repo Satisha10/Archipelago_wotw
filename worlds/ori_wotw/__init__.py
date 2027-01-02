@@ -407,8 +407,8 @@ class WotWWorld(World):
             entrance.access_rule = lambda state: False  # The rules are mostly set with add_rule, so start with False.
             entrance.connect(connected_region)
 
+        # Victory event
         self.create_event("Victory", show_spoiler=True)
-
         mworld.completion_condition[player] = lambda state: state.has("Victory", player)
 
         # Universal Tracker support: link all the spawn items for free regardless of the spawn.
