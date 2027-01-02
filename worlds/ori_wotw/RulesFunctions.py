@@ -53,7 +53,7 @@ class WotWLogic(LogicMixin):
         new_state.wotw_enemies_stale_remove = self.wotw_enemies_stale_remove.copy()
         return new_state
 
-# Rules for some glitches
+# Rules for some glitches that use 2 skills
 def can_wavedash(state: CollectionState, player: int) -> bool:
     return state.has_all(("Dash", "Regenerate"), player)
 
@@ -75,11 +75,8 @@ def can_doublejumpbashchain(state: CollectionState, player: int) -> bool:
 def can_launchbashchain(state: CollectionState, player: int) -> bool:
     return state.has_all(("Launch", "Bash"), player)
 
-def can_pausefloat() -> bool:
-    return True
-
-def can_removekillplane() -> bool:
-    return True
+def can_dashbashchain(state: CollectionState, player: int) -> bool:
+    return state.has_all(("Dash", "Bash"), player)
 
 IMPOSSIBLE_COST = 1000.0  # Extremely high energy cost, used when a requirement is not met
 # The value is arbitrary value, but it must be higher than 20 (which is the max energy that you can get)
@@ -93,7 +90,7 @@ weapon_data: dict[str, tuple[int, float]] = {  # The tuple contains the damage p
     "Sentry": (8, 1),  # 8.8 damage, rounded down here
     "Spear": (20, 2),
     "Blaze": (13, 1),  # 13.8 damage, rounded down here
-    }
+}
 
 enemy_data: dict[str, tuple[int, list[str]]] = {  # For each enemy: HP and combat tags required
     "Mantis": (32, []),
@@ -389,6 +386,13 @@ def compute_energy(data: tuple[str, int],
         return IMPOSSIBLE_COST
     if weapon in ("SentryJump", "SwordSJump", "HammerSJump"):
         weapon = "Sentry"
+
+    # Case of Regenerate (ex: RegenJump): it is not a weapon but still uses energy
+    if weapon == "Regenerate":
+        if not state.has("Regenerate", player):
+            return IMPOSSIBLE_COST
+        return times  # Regenerate has a cost of 1
+
     # In any cases, check for the energy cost (and if the energy weapon is there)
     if not state.has(weapon, player):
         return IMPOSSIBLE_COST
