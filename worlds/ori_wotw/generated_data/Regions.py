@@ -54,7 +54,7 @@ region_table: dict[str, tuple[bool, int, int]] = {
     "MarshShrine": (False, 0, 0),
     "MarshPastOpher.BowPath": (True, '-494', '-4294'),
     "MarshPastOpher.BowApproach": (True, '-490', '-4245'),
-    "MashPastOpher.TopRightMillView": (True, '-532', '-4229'),
+    "MarshPastOpher.TopRightMillView": (True, '-532', '-4229'),
     "MarshPastOpher.MillViewHangingPlatform": (True, '-576', '-4231'),
     "MarshPastOpher.BowArea": (True, '-443', '-4236'),
     "MarshPastOpher.UpperBowArea": (True, '-437', '-4211'),

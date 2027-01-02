@@ -54,7 +54,7 @@ refills: dict[str, tuple[int, int, int]] = {  # key: region name. Tuple: (amount
     "MarshShrine": (0, 0, 2),
     "MarshPastOpher.BowPath": (1, 1, 1),
     "MarshPastOpher.BowApproach": (1, 0, 1),
-    "MashPastOpher.TopRightMillView": (0, 0, 0),
+    "MarshPastOpher.TopRightMillView": (0, 0, 0),
     "MarshPastOpher.MillViewHangingPlatform": (0, 0, 0),
     "MarshPastOpher.BowArea": (0, 1, 0),
     "MarshPastOpher.UpperBowArea": (0, 1, 1),
